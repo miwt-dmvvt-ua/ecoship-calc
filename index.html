@@ -55,7 +55,7 @@
             </div>
             <div>
                 <h1 class="font-bold text-base leading-tight">EcoShip Calc</h1>
-                <p class="text-[11px] text-slate-300">Екологоенергоефективність</p>
+                <p class="text-xs text-slate-300">Екологоенергоефективність</p>
             </div>
         </div>
         <button id="mobile-menu-btn" class="p-2 rounded-lg bg-navy-800 hover:bg-navy-700 transition">
@@ -77,7 +77,7 @@
                 </div>
                 <div>
                     <h1 class="font-extrabold text-lg tracking-tight text-white">EcoShip Calc</h1>
-                    <p class="text-[11px] text-teal-sea font-medium uppercase tracking-wider">IMO • EU • UA Standards</p>
+                    <p class="text-xs text-teal-sea font-medium uppercase tracking-wider">IMO • EU • UA Standards</p>
                 </div>
             </div>
             <button id="close-sidebar-btn" class="lg:hidden text-slate-400 hover:text-white">
@@ -87,7 +87,7 @@
 
         <!-- Preset Selector -->
         <div class="p-4 border-b border-navy-700/70 bg-navy-800/50">
-            <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Швидкий пресет судна</label>
+            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Швидкий пресет судна</label>
             <select id="preset-select" class="w-full bg-navy-950 border border-navy-700 text-sm text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-accent transition">
                 <option value="panamax">🚢 Балкер Panamax 75 000 DWT</option>
                 <option value="handysize">🚢 Балкер Handysize 32 000 DWT</option>
@@ -145,11 +145,11 @@
 
         <!-- Actions Footer -->
         <div class="p-4 border-t border-navy-700/70 space-y-2 bg-navy-950/60">
-            <button id="export-pdf-btn" class="w-full flex items-center justify-center gap-2 bg-navy-800 hover:bg-navy-700 text-white text-xs font-semibold py-2.5 px-3 rounded-lg transition border border-navy-700">
+            <button id="export-pdf-btn" class="w-full flex items-center justify-center gap-2 bg-navy-800 hover:bg-navy-700 text-white text-sm font-semibold py-2.5 px-3 rounded-lg transition border border-navy-700">
                 <svg class="w-4 h-4 text-teal-sea" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                 Друк / Звіт PDF
             </button>
-            <button id="export-json-btn" class="w-full flex items-center justify-center gap-2 bg-teal-sea/20 hover:bg-teal-sea/30 text-teal-sea text-xs font-semibold py-2.5 px-3 rounded-lg transition border border-teal-sea/40">
+            <button id="export-json-btn" class="w-full flex items-center justify-center gap-2 bg-teal-sea/20 hover:bg-teal-sea/30 text-teal-sea text-sm font-semibold py-2.5 px-3 rounded-lg transition border border-teal-sea/40">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                 Завантажити JSON
             </button>
@@ -173,7 +173,7 @@
             </div>
             <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl shadow-sm border border-slate-200/80">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span class="text-xs font-semibold text-navy-800" id="active-ship-label">Балкер Panamax 75 000 DWT</span>
+                <span class="text-sm font-semibold text-navy-800" id="active-ship-label">Балкер Panamax 75 000 DWT</span>
             </div>
         </div>
 
@@ -183,38 +183,38 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                 <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">EEDI / EEXI</span>
-                        <span id="kpi-eedi-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">PASS</span>
+                        <span class="text-sm font-semibold text-slate-500 uppercase tracking-wider">EEDI / EEXI</span>
+                        <span id="kpi-eedi-badge" class="px-2.5 py-0.5 rounded-full text-sm font-bold bg-emerald-100 text-emerald-700">PASS</span>
                     </div>
                     <div class="text-2xl font-extrabold text-navy-900" id="kpi-eedi-val">3.42</div>
-                    <p class="text-xs text-slate-500 mt-1">Ліміт: <span id="kpi-eedi-req" class="font-semibold text-slate-700">3.95</span> г CO₂/т·м.миля</p>
+                    <p class="text-sm text-slate-500 mt-1">Ліміт: <span id="kpi-eedi-req" class="font-semibold text-slate-700">3.95</span> г CO₂/т·м.миля</p>
                 </div>
 
                 <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Рейтинг CII</span>
-                        <span id="kpi-cii-badge" class="px-3 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500 text-white">B</span>
+                        <span class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Рейтинг CII</span>
+                        <span id="kpi-cii-badge" class="px-3 py-0.5 rounded-full text-sm font-extrabold bg-emerald-500 text-white">B</span>
                     </div>
                     <div class="text-2xl font-extrabold text-navy-900" id="kpi-cii-val">3.68</div>
-                    <p class="text-xs text-slate-500 mt-1">Required: <span id="kpi-cii-req" class="font-semibold text-slate-700">4.02</span> г CO₂/(DWT·миля)</p>
+                    <p class="text-sm text-slate-500 mt-1">Required: <span id="kpi-cii-req" class="font-semibold text-slate-700">4.02</span> г CO₂/(DWT·миля)</p>
                 </div>
 
                 <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">FuelEU Maritime</span>
-                        <span id="kpi-fueleu-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">Дефіцит</span>
+                        <span class="text-sm font-semibold text-slate-500 uppercase tracking-wider">FuelEU Maritime</span>
+                        <span id="kpi-fueleu-badge" class="px-2.5 py-0.5 rounded-full text-sm font-bold bg-rose-100 text-rose-700">Дефіцит</span>
                     </div>
                     <div class="text-2xl font-extrabold text-navy-900" id="kpi-fueleu-val">91.60</div>
-                    <p class="text-xs text-slate-500 mt-1">Ціль 2025: <span class="font-semibold text-slate-700">89.34</span> г CO₂-екв/МДж</p>
+                    <p class="text-sm text-slate-500 mt-1">Ціль 2025: <span class="font-semibold text-slate-700">89.34</span> г CO₂-екв/МДж</p>
                 </div>
 
                 <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">EU ETS (Рік)</span>
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-700">EUA</span>
+                        <span class="text-sm font-semibold text-slate-500 uppercase tracking-wider">EU ETS (Рік)</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-sm font-bold bg-sky-100 text-sky-700">EUA</span>
                     </div>
                     <div class="text-2xl font-extrabold text-navy-900" id="kpi-ets-val">€0</div>
-                    <p class="text-xs text-slate-500 mt-1">Квот: <span id="kpi-ets-t" class="font-semibold text-slate-700">0</span> т CO₂-екв</p>
+                    <p class="text-sm text-slate-500 mt-1">Квот: <span id="kpi-ets-t" class="font-semibold text-slate-700">0</span> т CO₂-екв</p>
                 </div>
             </div>
 
@@ -223,7 +223,7 @@
                 <div class="p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <h3 class="text-lg font-bold text-navy-900">Порівняльна матриця нормативів та методик</h3>
-                        <p class="text-xs text-slate-500">Станом на 30.12.2026 • Включно з IMO Net-Zero Framework (орієнтир прийняття ~2027)</p>
+                        <p class="text-sm text-slate-500">Станом на 30.12.2026 • Включно з IMO Net-Zero Framework (орієнтир прийняття ~2027)</p>
                     </div>
                     <div class="flex flex-col sm:flex-row gap-2 no-print">
                         <input id="matrix-search" type="text" placeholder="Пошук нормативу..." class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-accent">
@@ -257,7 +257,7 @@
         <section id="tab-eedi" class="module-panel hidden space-y-6">
             <!-- Formula Box -->
             <div class="math-box p-4 rounded-xl shadow-sm overflow-x-auto">
-                <p class="text-xs font-sans font-bold text-teal-accent uppercase tracking-wider mb-2">Нативна формула MARPOL Annex VI (Правила 22–24)</p>
+                <p class="text-sm font-sans font-bold text-teal-accent uppercase tracking-wider mb-2">Нативна формула MARPOL Annex VI (Правила 22–24)</p>
                 <div class="text-sm md:text-base text-navy-900 whitespace-nowrap py-1">
                     <strong>Attained EEDI/EEXI</strong> =
                     <div class="fraction">
@@ -273,7 +273,7 @@
                     <h3 class="text-base font-bold text-navy-900 border-b pb-2">Параметри судна та пропульсії</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Тип судна (MEPC Reference Line)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Тип судна (MEPC Reference Line)</label>
                             <select id="eedi-ship-type" class="eedi-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-teal-accent">
                                 <option value="bulk">Балкер (Bulk carrier)</option>
                                 <option value="tanker">Танкер (Tanker)</option>
@@ -284,23 +284,23 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Вантажопідйомність (Capacity / DWT, т)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Вантажопідйомність (Capacity / DWT, т)</label>
                             <input id="eedi-capacity" type="number" step="100" value="75000" class="eedi-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-accent">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Потужність ГД (75% MCR, P<sub>ME</sub>, кВт)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Потужність ГД (75% MCR, P<sub>ME</sub>, кВт)</label>
                             <input id="eedi-pme" type="number" step="50" value="9500" class="eedi-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-accent">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Потужність ДГ (P<sub>AE</sub>, кВт)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Потужність ДГ (P<sub>AE</sub>, кВт)</label>
                             <input id="eedi-pae" type="number" step="10" value="650" class="eedi-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-accent">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Швидкість судна (V<sub>ref</sub>, вузли)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Швидкість судна (V<sub>ref</sub>, вузли)</label>
                             <input id="eedi-vref" type="number" step="0.1" value="14.2" class="eedi-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-accent">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Вид палива (коефіцієнт C<sub>F</sub>)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Вид палива (коефіцієнт C<sub>F</sub>)</label>
                             <select id="eedi-fuel" class="eedi-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-teal-accent">
                                 <option value="3.114">HFO — Важке паливо (CF = 3.114)</option>
                                 <option value="3.151">LFO — Легке паливо (CF = 3.151)</option>
@@ -311,19 +311,19 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">SFC<sub>ME</sub> (г/кВт·год)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">SFC<sub>ME</sub> (г/кВт·год)</label>
                             <input id="eedi-sfc-me" type="number" step="1" value="168" class="eedi-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-accent">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">SFC<sub>AE</sub> (г/кВт·год)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">SFC<sub>AE</sub> (г/кВт·год)</label>
                             <input id="eedi-sfc-ae" type="number" step="1" value="205" class="eedi-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-accent">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Енергозберігаючі технології P<sub>eff</sub> (кВт)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Енергозберігаючі технології P<sub>eff</sub> (кВт)</label>
                             <input id="eedi-peff" type="number" step="10" value="0" class="eedi-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-accent">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Фактор скорочення X / Y (%)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Фактор скорочення X / Y (%)</label>
                             <input id="eedi-reduction" type="number" step="1" value="20" class="eedi-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-accent">
                         </div>
                     </div>
@@ -335,15 +335,15 @@
                         <h3 class="text-base font-bold text-navy-900 border-b pb-2 mb-4">Результат перевірки</h3>
                         <div class="space-y-3">
                             <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl">
-                                <span class="text-xs text-slate-600">Attained EEDI / EEXI</span>
+                                <span class="text-sm text-slate-600">Attained EEDI / EEXI</span>
                                 <span id="res-eedi-attained" class="text-xl font-extrabold text-navy-900">0.00</span>
                             </div>
                             <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl">
-                                <span class="text-xs text-slate-600">Reference Line (a·b<sup>-c</sup>)</span>
+                                <span class="text-sm text-slate-600">Reference Line (a·b<sup>-c</sup>)</span>
                                 <span id="res-eedi-ref" class="text-base font-bold text-slate-700">0.00</span>
                             </div>
                             <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl">
-                                <span class="text-xs text-slate-600">Required EEDI / EEXI</span>
+                                <span class="text-sm text-slate-600">Required EEDI / EEXI</span>
                                 <span id="res-eedi-req" class="text-base font-bold text-teal-accent">0.00</span>
                             </div>
                         </div>
@@ -355,7 +355,7 @@
 
                     <div id="eedi-methodology-box" class="mt-4"></div>
                     <!-- EPL / ShaPoLi Box -->
-                    <div id="eedi-epl-box" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
+                    <div id="eedi-epl-box" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900 space-y-1">
                         <p class="font-bold flex items-center gap-1.5">
                             ⚠️ Потрібне обмеження потужності (EPL / ShaPoLi)
                         </p>
@@ -369,7 +369,7 @@
         <!-- ==================== MODULE 3: CII ==================== -->
         <section id="tab-cii" class="module-panel hidden space-y-6">
             <div class="math-box p-4 rounded-xl shadow-sm overflow-x-auto">
-                <p class="text-xs font-sans font-bold text-teal-accent uppercase tracking-wider mb-2">Формула Attained CII (AER) — MEPC.352-355</p>
+                <p class="text-sm font-sans font-bold text-teal-accent uppercase tracking-wider mb-2">Формула Attained CII (AER) — MEPC.352-355</p>
                 <div class="text-sm md:text-base text-navy-900 whitespace-nowrap py-1">
                     <strong>AER</strong> =
                     <div class="fraction">
@@ -385,7 +385,7 @@
                 <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
                     <h3 class="text-base font-bold text-navy-900 border-b pb-2">Річні експлуатаційні дані</h3>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Рік оцінки (фактор Z)</label>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Рік оцінки (фактор Z)</label>
                         <select id="cii-year" class="cii-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-teal-accent">
                             <option value="2023">2023 (Z = 5%)</option>
                             <option value="2024">2024 (Z = 7%)</option>
@@ -395,11 +395,11 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Річна витрата палива (FC, тонн)</label>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Річна витрата палива (FC, тонн)</label>
                         <input id="cii-fc" type="number" step="100" value="5800" class="cii-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-accent">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Коефіцієнт палива (C<sub>F</sub>)</label>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Коефіцієнт палива (C<sub>F</sub>)</label>
                         <select id="cii-cf" class="cii-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-teal-accent">
                             <option value="3.114">HFO / VLSFO (3.114)</option>
                             <option value="3.206">MDO / MGO (3.206)</option>
@@ -408,11 +408,11 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Пройдена відстань за рік (D<sub>t</sub>, м. милі)</label>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Пройдена відстань за рік (D<sub>t</sub>, м. милі)</label>
                         <input id="cii-dist" type="number" step="500" value="65000" class="cii-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-accent">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Capacity (DWT або GT)</label>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Capacity (DWT або GT)</label>
                         <input id="cii-cap" type="number" step="500" value="75000" class="cii-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-accent">
                     </div>
                 </div>
@@ -421,17 +421,17 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-3">
                         <div>
                             <h3 class="text-base font-bold text-navy-900">Шкала рейтингу CII (A–E)</h3>
-                            <p class="text-xs text-slate-500">Attained AER: <strong id="cii-attained-text" class="text-navy-900">0.00</strong> | Required: <strong id="cii-req-text" class="text-teal-accent">0.00</strong></p>
+                            <p class="text-sm text-slate-500">Attained AER: <strong id="cii-attained-text" class="text-navy-900">0.00</strong> | Required: <strong id="cii-req-text" class="text-teal-accent">0.00</strong></p>
                         </div>
                         <div class="flex items-center gap-3">
-                            <span class="text-xs font-semibold text-slate-500">Поточний рейтинг:</span>
+                            <span class="text-sm font-semibold text-slate-500">Поточний рейтинг:</span>
                             <span id="cii-rating-badge" class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl font-black text-white bg-emerald-500 shadow">B</span>
                         </div>
                     </div>
 
                     <!-- Color Scale Bar -->
                     <div class="space-y-1">
-                        <div class="relative h-8 rounded-xl overflow-hidden flex text-xs font-bold text-white shadow-inner">
+                        <div class="relative h-8 rounded-xl overflow-hidden flex text-sm font-bold text-white shadow-inner">
                             <div class="flex-1 bg-emerald-600 flex items-center justify-center">A</div>
                             <div class="flex-1 bg-emerald-400 flex items-center justify-center">B</div>
                             <div class="flex-1 bg-amber-400 flex items-center justify-center text-navy-900">C</div>
@@ -439,7 +439,7 @@
                             <div class="flex-1 bg-rose-600 flex items-center justify-center">E</div>
                             <div id="cii-marker" class="absolute top-0 bottom-0 w-1.5 bg-navy-950 ring-2 ring-white transition-all duration-500" style="left: 35%;"></div>
                         </div>
-                        <div class="flex justify-between text-[11px] text-slate-500 font-mono px-1">
+                        <div class="flex justify-between text-xs text-slate-500 font-mono px-1">
                             <span>d1: <b id="cii-d1">0.00</b></span>
                             <span>d2: <b id="cii-d2">0.00</b></span>
                             <span>d3: <b id="cii-d3">0.00</b></span>
@@ -459,7 +459,7 @@
         <!-- ==================== MODULE 4: FuelEU & IMO LCA ==================== -->
         <section id="tab-fueleu" class="module-panel hidden space-y-6">
             <div class="math-box p-4 rounded-xl shadow-sm overflow-x-auto">
-                <p class="text-xs font-sans font-bold text-teal-accent uppercase tracking-wider mb-2">FuelEU Maritime (Регламент ЄС 2023/1805, Додатки I–II) — Well-to-Wake</p>
+                <p class="text-sm font-sans font-bold text-teal-accent uppercase tracking-wider mb-2">FuelEU Maritime (Регламент ЄС 2023/1805, Додатки I–II) — Well-to-Wake</p>
                 <div class="text-sm text-navy-900 whitespace-nowrap py-1">
                     <strong>GHG Intensity</strong> =
                     <div class="fraction">
@@ -481,11 +481,11 @@
                 <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                         <h3 class="text-base font-bold text-navy-900">Паливна суміш (Мульти-паливо)</h3>
-                        <button id="add-fuel-row-btn" class="px-3 py-1.5 bg-teal-accent hover:bg-teal-sea text-white text-xs font-semibold rounded-lg transition">+ Додати паливо</button>
+                        <button id="add-fuel-row-btn" class="px-3 py-1.5 bg-teal-accent hover:bg-teal-sea text-white text-sm font-semibold rounded-lg transition">+ Додати паливо</button>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Цільовий рік FuelEU</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Цільовий рік FuelEU</label>
                             <select id="fueleu-year" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-teal-accent">
                                 <option value="2025" selected>2025 (−2%: ліміт 89.34 г/МДж)</option>
                                 <option value="2030">2030 (−6%: ліміт 85.69 г/МДж)</option>
@@ -496,7 +496,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Берегове живлення OPS (МВт·год)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Берегове живлення OPS (МВт·год)</label>
                             <input id="fueleu-ops" type="number" step="10" value="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-accent">
                         </div>
                     </div>
@@ -510,24 +510,24 @@
                     <h3 class="text-base font-bold text-navy-900 border-b pb-2">Баланс відповідності</h3>
                     <div class="space-y-3">
                         <div class="p-3 bg-slate-50 rounded-xl flex justify-between items-center">
-                            <span class="text-xs text-slate-600">Фактична WtW інтенсивність</span>
+                            <span class="text-sm text-slate-600">Фактична WtW інтенсивність</span>
                             <span id="fueleu-actual" class="text-lg font-extrabold text-navy-900">0.00</span>
                         </div>
                         <div class="p-3 bg-slate-50 rounded-xl flex justify-between items-center">
-                            <span class="text-xs text-slate-600">Цільовий ліміт</span>
+                            <span class="text-sm text-slate-600">Цільовий ліміт</span>
                             <span id="fueleu-target" class="text-base font-bold text-teal-accent">89.34</span>
                         </div>
                         <div class="p-3 bg-slate-50 rounded-xl flex justify-between items-center">
-                            <span class="text-xs text-slate-600">Загальна енергія (МДж)</span>
+                            <span class="text-sm text-slate-600">Загальна енергія (МДж)</span>
                             <span id="fueleu-energy" class="text-sm font-bold text-slate-700">0</span>
                         </div>
                         <div class="p-3 bg-slate-50 rounded-xl flex justify-between items-center">
-                            <span class="text-xs text-slate-600">Compliance Balance (т CO₂-екв)</span>
+                            <span class="text-sm text-slate-600">Compliance Balance (т CO₂-екв)</span>
                             <span id="fueleu-cb" class="text-base font-bold">0.0</span>
                         </div>
                     </div>
                     <div id="fueleu-penalty-box" class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-center">
-                        <p class="text-xs font-semibold uppercase">Орієнтовний штраф FuelEU</p>
+                        <p class="text-sm font-semibold uppercase">Орієнтовний штраф FuelEU</p>
                         <p id="fueleu-penalty" class="text-2xl font-black mt-1">€0</p>
                     </div>
                 </div>
@@ -551,19 +551,19 @@
                     <h3 class="text-base font-bold text-navy-900 border-b pb-2">Параметри рейсу (EU MRV & EU ETS)</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Витрата палива (FC, т)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Витрата палива (FC, т)</label>
                             <input id="mrv-fc" type="number" step="50" value="1200" class="mrv-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Пройдена відстань (м. милі)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Пройдена відстань (м. милі)</label>
                             <input id="mrv-dist" type="number" step="100" value="5200" class="mrv-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Маса вантажу (т)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Маса вантажу (т)</label>
                             <input id="mrv-cargo" type="number" step="500" value="65000" class="mrv-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Коефіцієнт палива C<sub>F</sub></label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Коефіцієнт палива C<sub>F</sub></label>
                             <select id="mrv-cf" class="mrv-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
                                 <option value="3.114">HFO / VLSFO (3.114)</option>
                                 <option value="3.206">MDO / MGO (3.206)</option>
@@ -571,7 +571,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Тип рейсу (EU ETS)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Тип рейсу (EU ETS)</label>
                             <select id="ets-voyage" class="mrv-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
                                 <option value="1.0">Внутрішньоєвропейський (100%)</option>
                                 <option value="0.5" selected>Рейс до/з порту ЄС (50%)</option>
@@ -579,7 +579,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Фаза впровадження</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Фаза впровадження</label>
                             <select id="ets-phase" class="mrv-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
                                 <option value="0.4">2024 (40% квот)</option>
                                 <option value="0.7">2025 (70% квот)</option>
@@ -587,7 +587,7 @@
                             </select>
                         </div>
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Ціна квоти EUA (€/т CO₂-екв)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Ціна квоти EUA (€/т CO₂-екв)</label>
                             <input id="ets-price" type="number" step="1" value="70" class="mrv-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                         </div>
                     </div>
@@ -599,20 +599,20 @@
                         <h3 class="text-base font-bold text-navy-900 border-b pb-2 mb-3">4 обов'язкові показники EU MRV</h3>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3 bg-slate-50 rounded-xl">
-                                <p class="text-[11px] text-slate-500">1. Паливо / відстань</p>
-                                <p class="text-lg font-extrabold text-navy-900"><span id="mrv-f-d">0</span> <span class="text-xs font-normal">кг/миля</span></p>
+                                <p class="text-xs text-slate-500">1. Паливо / відстань</p>
+                                <p class="text-lg font-extrabold text-navy-900"><span id="mrv-f-d">0</span> <span class="text-sm font-normal">кг/миля</span></p>
                             </div>
                             <div class="p-3 bg-slate-50 rounded-xl">
-                                <p class="text-[11px] text-slate-500">2. Паливо / тр. робота</p>
-                                <p class="text-lg font-extrabold text-navy-900"><span id="mrv-f-w">0</span> <span class="text-xs font-normal">г/т·миля</span></p>
+                                <p class="text-xs text-slate-500">2. Паливо / тр. робота</p>
+                                <p class="text-lg font-extrabold text-navy-900"><span id="mrv-f-w">0</span> <span class="text-sm font-normal">г/т·миля</span></p>
                             </div>
                             <div class="p-3 bg-slate-50 rounded-xl">
-                                <p class="text-[11px] text-slate-500">3. CO₂ / відстань</p>
-                                <p class="text-lg font-extrabold text-navy-900"><span id="mrv-c-d">0</span> <span class="text-xs font-normal">кг/миля</span></p>
+                                <p class="text-xs text-slate-500">3. CO₂ / відстань</p>
+                                <p class="text-lg font-extrabold text-navy-900"><span id="mrv-c-d">0</span> <span class="text-sm font-normal">кг/миля</span></p>
                             </div>
                             <div class="p-3 bg-slate-50 rounded-xl">
-                                <p class="text-[11px] text-slate-500">4. CO₂ / тр. робота</p>
-                                <p class="text-lg font-extrabold text-navy-900"><span id="mrv-c-w">0</span> <span class="text-xs font-normal">г/т·миля</span></p>
+                                <p class="text-xs text-slate-500">4. CO₂ / тр. робота</p>
+                                <p class="text-lg font-extrabold text-navy-900"><span id="mrv-c-w">0</span> <span class="text-sm font-normal">г/т·миля</span></p>
                             </div>
                         </div>
                     </div>
@@ -621,11 +621,11 @@
                         <h3 class="text-sm font-semibold text-teal-sea uppercase tracking-wider mb-3">Фінансове навантаження EU ETS</h3>
                         <div class="flex justify-between items-end">
                             <div>
-                                <p class="text-xs text-slate-300">Потрібно здати квот (EUA)</p>
+                                <p class="text-sm text-slate-300">Потрібно здати квот (EUA)</p>
                                 <p class="text-2xl font-extrabold"><span id="ets-allowances">0</span> <span class="text-sm font-normal text-slate-300">т CO₂-екв</span></p>
                             </div>
                             <div class="text-right">
-                                <p class="text-xs text-slate-300">Вартість квот</p>
+                                <p class="text-sm text-slate-300">Вартість квот</p>
                                 <p class="text-3xl font-black text-teal-sea" id="ets-cost">€0</p>
                             </div>
                         </div>
@@ -640,14 +640,14 @@
         <!-- ==================== MODULE 6: IWT (RIVER VESSELS) ==================== -->
         <section id="tab-iwt" class="module-panel hidden space-y-6">
             <div class="math-box p-4 rounded-xl shadow-sm">
-                <p class="text-xs font-sans font-bold text-teal-accent uppercase tracking-wider mb-2">Внутрішні водні шляхи (Закон № 1054-IX, ES-TRIN, Stage V)</p>
+                <p class="text-sm font-sans font-bold text-teal-accent uppercase tracking-wider mb-2">Внутрішні водні шляхи (Закон № 1054-IX, ES-TRIN, Stage V)</p>
                 <div class="text-sm text-navy-900 py-1">
                     <strong>IWT Energy-Efficiency Index</strong> =
                     <div class="fraction">
                         <span class="num">FC · C<sub>F</sub> · 10<sup>6</sup></span>
                         <span class="den">W<sub>cargo</sub> · D<sub>km</sub></span>
                     </div>
-                    <span class="ml-2 text-xs text-slate-500">[г CO₂ / т·км]</span>
+                    <span class="ml-2 text-sm text-slate-500">[г CO₂ / т·км]</span>
                 </div>
             </div>
 
@@ -656,19 +656,19 @@
                     <h3 class="text-base font-bold text-navy-900 border-b pb-2">Параметри річкового судна</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Витрата дизпалива (FC, тонн)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Витрата дизпалива (FC, тонн)</label>
                             <input id="iwt-fc" type="number" step="0.5" value="18" class="iwt-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Маса вантажу (W<sub>cargo</sub>, тонн)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Маса вантажу (W<sub>cargo</sub>, тонн)</label>
                             <input id="iwt-cargo" type="number" step="100" value="3000" class="iwt-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Відстань рейсу (D<sub>km</sub>, км)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Відстань рейсу (D<sub>km</sub>, км)</label>
                             <input id="iwt-dist" type="number" step="50" value="850" class="iwt-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Норма двигуна (Stage V / ES-TRIN)</label>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Норма двигуна (Stage V / ES-TRIN)</label>
                             <select id="iwt-stage" class="iwt-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
                                 <option value="stage5" selected>Stage V (EU 2016/1628)</option>
                                 <option value="ccnr2">CCNR II</option>
@@ -683,16 +683,16 @@
                         <h3 class="text-base font-bold text-navy-900 border-b pb-2 mb-4">Екологічна марка (Green Label)</h3>
                         <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl mb-4">
                             <div>
-                                <p class="text-xs text-slate-500">Розрахований IWT EEI</p>
+                                <p class="text-sm text-slate-500">Розрахований IWT EEI</p>
                                 <p class="text-3xl font-extrabold text-navy-900"><span id="iwt-eei">0.0</span> <span class="text-sm font-normal text-slate-500">г CO₂/т·км</span></p>
-                                <p class="text-xs text-slate-500 mt-1">Орієнтир «EEDI inland»: <b>25.0</b> г CO₂/т·км</p>
+                                <p class="text-sm text-slate-500 mt-1">Орієнтир «EEDI inland»: <b>25.0</b> г CO₂/т·км</p>
                             </div>
                             <div id="iwt-label" class="px-4 py-2 rounded-xl text-center font-extrabold text-white bg-emerald-500 shadow">
                                 GREEN<br>CLASS
                             </div>
                         </div>
                     </div>
-                    <div id="iwt-stage-status" class="p-3 rounded-xl text-xs font-semibold bg-emerald-100 text-emerald-800">
+                    <div id="iwt-stage-status" class="p-3 rounded-xl text-sm font-semibold bg-emerald-100 text-emerald-800">
                         Відповідає вимогам Stage V щодо викидів NOx та PM.
                     </div>
                 </div>
@@ -706,19 +706,19 @@
         <section id="tab-sulfur" class="module-panel hidden space-y-6">
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 max-w-2xl">
                 <h3 class="text-lg font-bold text-navy-900 mb-1">Контроль вмісту сірки (ISO 8217:2024 / Директива 2016/802/ЄС)</h3>
-                <p class="text-xs text-slate-500 mb-5">Формула викидів SOx: <b>SOx (кг) = FC (кг) × 20 × (S% / 100)</b> або <b>FC (т) × 20 × S%</b></p>
+                <p class="text-sm text-slate-500 mb-5">Формула викидів SOx: <b>SOx (кг) = FC (кг) × 20 × (S% / 100)</b> або <b>FC (т) × 20 × S%</b></p>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Витрата палива (FC, тонн)</label>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Витрата палива (FC, тонн)</label>
                         <input id="sul-fc" type="number" step="10" value="500" class="sul-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Вміст сірки в паливі (S, %)</label>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Вміст сірки в паливі (S, %)</label>
                         <input id="sul-pct" type="number" step="0.01" value="0.08" class="sul-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                     </div>
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Зона експлуатації</label>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Зона експлуатації</label>
                         <select id="sul-zone" class="sul-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
                             <option value="0.10" selected>SECA / Порти ЄС / Внутрішні води (ліміт 0.10%)</option>
                             <option value="0.50">Глобальний океан (ліміт 0.50%)</option>
@@ -728,12 +728,12 @@
 
                 <div id="sul-result-box" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-semibold text-emerald-700" id="sul-verdict">ВІДПОВІДАЄ НОРМІ</p>
-                        <p class="text-xs text-slate-600 mt-0.5">Розрахункові викиди оксидів сірки (SOx):</p>
+                        <p class="text-sm font-semibold text-emerald-700" id="sul-verdict">ВІДПОВІДАЄ НОРМІ</p>
+                        <p class="text-sm text-slate-600 mt-0.5">Розрахункові викиди оксидів сірки (SOx):</p>
                     </div>
                     <div class="text-right">
                         <span id="sul-sox" class="text-2xl font-black text-navy-900">0.0</span>
-                        <span class="text-xs text-slate-600 font-semibold"> кг SOx</span>
+                        <span class="text-sm text-slate-600 font-semibold"> кг SOx</span>
                     </div>
                 </div>
             </div>
@@ -744,7 +744,7 @@
         <!-- ==================== MODULE 8: NOx TECHNICAL CODE 2008 ==================== -->
         <section id="tab-nox" class="module-panel hidden space-y-6">
             <div class="math-box p-4 rounded-xl shadow-sm">
-                <p class="text-xs font-sans font-bold text-teal-accent uppercase tracking-wider mb-2">MARPOL Annex VI, Rule 13 — NOx Technical Code 2008</p>
+                <p class="text-sm font-sans font-bold text-teal-accent uppercase tracking-wider mb-2">MARPOL Annex VI, Rule 13 — NOx Technical Code 2008</p>
                 <div class="text-sm text-navy-900 py-1">
                     <strong>Tier III (ECA):</strong> 3.4 г/кВт·год (n &lt; 130) &nbsp;|&nbsp; <strong>9 · n<sup>−0.2</sup></strong> (130 ≤ n &lt; 2000) &nbsp;|&nbsp; 2.0 г/кВт·год (n ≥ 2000)
                 </div>
@@ -753,7 +753,7 @@
                 <h3 class="text-lg font-bold text-navy-900 mb-4">Перевірка лімітів NOx (Tier I–III)</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Рівень (Tier)</label>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Рівень (Tier)</label>
                         <select id="nox-tier" class="nox-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
                             <option value="tier1">Tier I (2000–2010)</option>
                             <option value="tier2">Tier II (з 2011)</option>
@@ -761,22 +761,22 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Оберти двигуна n (об/хв)</label>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Оберти двигуна n (об/хв)</label>
                         <input id="nox-rpm" type="number" step="5" value="105" class="nox-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Фактичні NOx (г/кВт·год)</label>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Фактичні NOx (г/кВт·год)</label>
                         <input id="nox-actual" type="number" step="0.1" value="3.1" class="nox-input w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                     </div>
                 </div>
                 <div id="nox-result-box" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-semibold text-emerald-700" id="nox-verdict">ВІДПОВІДАЄ TIER III</p>
-                        <p class="text-xs text-slate-600 mt-0.5">Гранично допустиме значення:</p>
+                        <p class="text-sm font-semibold text-emerald-700" id="nox-verdict">ВІДПОВІДАЄ TIER III</p>
+                        <p class="text-sm text-slate-600 mt-0.5">Гранично допустиме значення:</p>
                     </div>
                     <div class="text-right">
                         <span id="nox-limit" class="text-2xl font-black text-navy-900">3.40</span>
-                        <span class="text-xs text-slate-600 font-semibold"> г/кВт·год</span>
+                        <span class="text-sm text-slate-600 font-semibold"> г/кВт·год</span>
                     </div>
                 </div>
             </div>
@@ -790,12 +790,12 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b pb-3">
                     <div>
                         <h3 class="text-xl font-extrabold text-navy-900">Повна покрокова методика та інструкція для студента</h3>
-                        <p class="text-xs text-slate-500">Як користуватися калькулятором, звідки беруться формули, які одиниці вимірювання перевіряти та як розв'язати типову задачу</p>
+                        <p class="text-sm text-slate-500">Як користуватися калькулятором, звідки беруться формули, які одиниці вимірювання перевіряти та як розв'язати типову задачу</p>
                     </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-accent/15 text-teal-accent">Навчальний довідник</span>
+                    <span class="px-3 py-1 rounded-full text-sm font-bold bg-teal-accent/15 text-teal-accent">Навчальний довідник</span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-sm">
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
                         <p class="font-bold text-navy-900 mb-1">Крок 1. Оберіть судно</p>
                         <p class="text-slate-600">У лівій панелі оберіть один із 11 пресетів (балкери, танкери, контейнеровози, LNG, Ro-Ro, IWT) або введіть власні дані з паспорта судна.</p>
@@ -818,7 +818,7 @@
             <!-- Worked Student Example -->
             <div class="bg-navy-900 text-white rounded-2xl p-6 shadow-md space-y-3">
                 <h4 class="text-base font-bold text-teal-sea">Приклад розрахунку (як для лабораторної роботи): Балкер Panamax 75 000 DWT</h4>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-200">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-200">
                     <div class="bg-navy-800/80 p-4 rounded-xl space-y-1.5">
                         <p class="font-bold text-white">1. CII (AER) — річна вуглецеємність:</p>
                         <p>• Витрата VLSFO: FC = 5 800 т, C<sub>F</sub> = 3.114 ⇒ викиди = 5 800 × 3.114 = 18 061.2 т CO₂.</p>
@@ -840,7 +840,7 @@
             <!-- Glossary for Students -->
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
                 <h4 class="text-base font-bold text-navy-900 mb-3">Короткий словник термінів (для захисту роботи)</h4>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-700">
                     <div class="p-3 bg-slate-50 rounded-xl"><b>C<sub>F</sub></b> — коефіцієнт перерахунку палива в CO₂ (Tank-to-Wake, IMO DCS / MRV).</div>
                     <div class="p-3 bg-slate-50 rounded-xl"><b>WtW (Well-to-Wake)</b> — повний цикл: видобуток, доставка палива + спалювання на судні.</div>
                     <div class="p-3 bg-slate-50 rounded-xl"><b>AER</b> — Annual Efficiency Ratio (річне відношення викидів до DWT·миля).</div>

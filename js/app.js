@@ -422,8 +422,7 @@ function bindUI() {
       document.getElementById('page-title').textContent = tabTitles[tab][0];
       document.getElementById('page-subtitle').textContent = tabTitles[tab][1];
       document.getElementById('sidebar').classList.add('-translate-x-full');
-      if (tab === 'cii' && ciiChartInstance) ciiChartInstance.resize();
-      if (tab === 'fueleu' && fueleuChartInstance) fueleuChartInstance.resize();
+      refreshActiveModule(tab);
     });
   });
   document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('sidebar').classList.remove('-translate-x-full'));
@@ -470,6 +469,18 @@ function bindUI() {
 }
 
 
+function refreshActiveModule(tab) {
+  if (tab === 'dashboard') { renderMatrix(); updateEEDI(); updateCII(); updateFuelEU(); updateMRV(); }
+  if (tab === 'eedi') updateEEDI();
+  if (tab === 'cii') { updateCII(); if (ciiChartInstance) ciiChartInstance.resize(); }
+  if (tab === 'fueleu') { updateFuelEU(); if (fueleuChartInstance) fueleuChartInstance.resize(); }
+  if (tab === 'mrv') updateMRV();
+  if (tab === 'iwt') updateIWT();
+  if (tab === 'sulfur') updateSulfur();
+  if (tab === 'nox') updateNOx();
+  if (tab === 'guide') renderMethodologies();
+}
+
 function renderMethodologies() {
   const map = {
     eedi: 'eedi-methodology-box',
@@ -478,7 +489,8 @@ function renderMethodologies() {
     mrv_ets: 'mrv-methodology-box',
     iwt: 'iwt-methodology-box',
     sulfur: 'sulfur-methodology-box',
-    nox: 'nox-methodology-box'
+    nox: 'nox-methodology-box',
+    gnf: 'gnf-methodology-box'
   };
   const guideAll = document.getElementById('guide-all-methodologies');
   if (guideAll) guideAll.innerHTML = '';
