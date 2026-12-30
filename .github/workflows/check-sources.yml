@@ -2,7 +2,7 @@ name: Перевірка джерел
 on:
   schedule: [{cron: '0 4 * * *'}]
   workflow_dispatch:
-permissions: {contents: write}
+permissions: {contents: write, issues: write}
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -14,3 +14,7 @@ jobs:
           git config user.email github-actions@users.noreply.github.com
           git add data/source-status.json
           git diff --cached --quiet || (git commit -m "Перевірка джерел" && git push)
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          python3 -c "import json,datetime; [print(s['name'], s['url']) for s in json.load(open('data/source-status.json'))['sources'] if s.get('changed')==datetime.date.today().isoformat()]" > changed.txt
+          if [ -s changed.txt ]; then gh issue create --title "Зміни в нормативних джерелах" --body-file changed.txt; fi
