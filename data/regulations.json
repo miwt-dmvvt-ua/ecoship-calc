@@ -1,0 +1,58 @@
+[
+  {
+    "id": "MARPOL-VI",
+    "title": "MARPOL Annex VI",
+    "scope": "IMO",
+    "metric": "EEDI, EEXI, CII, SEEMP, DCS, SOx, NOx",
+    "status": "Чинний (обов'язковий)"
+  },
+  {
+    "id": "IMO-NZF",
+    "title": "IMO Net-Zero Framework",
+    "scope": "IMO",
+    "metric": "GHG Fuel Intensity, Pricing",
+    "status": "Проєкт (орієнтовно 2027)"
+  },
+  {
+    "id": "ISO-8217",
+    "title": "ISO 8217:2024",
+    "scope": "IMO",
+    "metric": "Специфікації морських палив",
+    "status": "Чинний"
+  },
+  {
+    "id": "EU-MRV",
+    "title": "Регламент (ЄС) 2015/757 (MRV)",
+    "scope": "EU",
+    "metric": "CO₂/nm, CO₂/t·nm, Fuel/nm, Fuel/t·nm",
+    "status": "Потребує транспозиції"
+  },
+  {
+    "id": "FUELEU",
+    "title": "FuelEU Maritime (ЄС) 2023/1805",
+    "scope": "EU",
+    "metric": "гCO₂-екв/МДж (WtW)",
+    "status": "Чинний з 2025 (100% у 2026)"
+  },
+  {
+    "id": "EU-ETS",
+    "title": "EU ETS (Директива 2003/87/ЄС)",
+    "scope": "EU",
+    "metric": "Торгівля квотами (CO₂, CH₄, N₂O)",
+    "status": "100% з 2026 року"
+  },
+  {
+    "id": "ES-TRIN",
+    "title": "ES-TRIN / CESNI & Stage V",
+    "scope": "EU",
+    "metric": "Двигуни та екологія IWT суден",
+    "status": "Потребує адаптації"
+  },
+  {
+    "id": "UA-IWT",
+    "title": "Закон України № 1054-IX",
+    "scope": "UA",
+    "metric": "Рамковий закон ВВТ",
+    "status": "Чинний"
+  }
+]

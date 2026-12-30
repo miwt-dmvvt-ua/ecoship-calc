@@ -1,0 +1,74 @@
+{
+  "version": "2026.12.1",
+  "source": "MARPOL Annex VI (MEPC.364(79)) & FuelEU Maritime (EU) 2023/1805 Annex II",
+  "fuels": {
+    "HFO": {
+      "name": "HFO (ISO 8217 RMG/RME)",
+      "cf": 3.114,
+      "lcv": 40.5,
+      "wtt": 13.5,
+      "ttw": 78.2,
+      "sulfurLimit": 0.5
+    },
+    "VLSFO": {
+      "name": "VLSFO (≤0.50% S)",
+      "cf": 3.151,
+      "lcv": 41.0,
+      "wtt": 13.2,
+      "ttw": 77.6,
+      "sulfurLimit": 0.5
+    },
+    "MGO": {
+      "name": "MGO / MDO (DMA)",
+      "cf": 3.206,
+      "lcv": 42.7,
+      "wtt": 14.4,
+      "ttw": 76.2,
+      "sulfurLimit": 0.1
+    },
+    "LNG": {
+      "name": "LNG (Otto MS)",
+      "cf": 2.75,
+      "lcv": 49.1,
+      "wtt": 18.5,
+      "ttw": 57.5,
+      "sulfurLimit": 0.0
+    },
+    "METHANOL_BIO": {
+      "name": "Bio-Methanol",
+      "cf": 1.375,
+      "lcv": 19.9,
+      "wtt": 10.4,
+      "ttw": 0.0,
+      "sulfurLimit": 0.0
+    },
+    "HVO": {
+      "name": "HVO (Hydrotreated Veg Oil)",
+      "cf": 3.115,
+      "lcv": 44.0,
+      "wtt": 14.9,
+      "ttw": 0.0,
+      "sulfurLimit": 0.0
+    }
+  },
+  "fueleu": {
+    "baseline2020": 91.16,
+    "targets": {
+      "2025": 0.02,
+      "2030": 0.06,
+      "2035": 0.145,
+      "2040": 0.31,
+      "2045": 0.62,
+      "2050": 0.8
+    },
+    "penaltyEurPerGj": 58.5
+  },
+  "euEts": {
+    "phaseIn": {
+      "2024": 0.4,
+      "2025": 0.7,
+      "2026": 1.0
+    },
+    "defaultEuaPriceEur": 72
+  }
+}
