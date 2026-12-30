@@ -596,7 +596,7 @@ function renderMethodologies() {
 
     const diagHtml = CALC_DIAGRAMS[m.id] ? `<div class="mt-2">${CALC_DIAGRAMS[m.id]}</div>` : '';
     const cardHtml = `
-      <details open class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+      <details class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <summary class="cursor-pointer px-5 py-3.5 bg-slate-50 hover:bg-slate-100 font-bold text-sm text-navy-900 flex items-center justify-between">
           <span>Методика розрахунку: ${m.title}</span>
           <span class="text-xs font-medium text-teal-accent">Згорнути / Розгорнути</span>
