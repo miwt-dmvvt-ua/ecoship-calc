@@ -484,28 +484,39 @@ function renderMethodologies() {
   if (guideAll) guideAll.innerHTML = '';
 
   METHODOLOGIES_DATA.forEach(m => {
-    const stepsHtml = m.steps.map((s, i) => `<li><span class="font-semibold text-navy-900">${i + 1}.</span> ${s}</li>`).join('');
-    const assumpHtml = m.assumptions.map(a => `<li>${a}</li>`).join('');
+    const stepsHtml = (m.steps || []).map((s, i) => `<li><span class="font-semibold text-navy-900">${i + 1}.</span> ${s}</li>`).join('');
+    const pitfallsHtml = (m.pitfalls || []).map(p => `<li>${p}</li>`).join('');
+    let tableHtml = '';
+    if (m.tables && m.tables.headers && m.tables.rows) {
+      const ths = m.tables.headers.map(h => `<th class="py-2 px-3 text-left font-semibold text-navy-900 border-b border-slate-200">${h}</th>`).join('');
+      const trs = m.tables.rows.map(r => `<tr class="border-b border-slate-100">${r.map(c => `<td class="py-2 px-3 text-slate-700">${c}</td>`).join('')}</tr>`).join('');
+      tableHtml = `<div class="overflow-x-auto mt-2"><table class="w-full text-xs border border-slate-200 rounded-xl overflow-hidden"><thead class="bg-slate-100"><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+    }
+    const linksHtml = (m.links || []).map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="text-teal-accent hover:underline font-medium">${l.label} ↗</a>`).join(' • ');
+
     const cardHtml = `
       <details open class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <summary class="cursor-pointer px-5 py-3.5 bg-slate-50 hover:bg-slate-100 font-bold text-sm text-navy-900 flex items-center justify-between">
-          <span>Методика розрахунку: ${m.title}</span>
+          <span>Методика розрахунку (д.т.н.): ${m.title}</span>
           <span class="text-xs font-medium text-teal-accent">Згорнути / Розгорнути</span>
         </summary>
-        <div class="p-5 space-y-3 text-xs text-slate-700">
+        <div class="p-5 space-y-4 text-xs text-slate-700 leading-relaxed">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="p-3 bg-slate-50 rounded-xl"><span class="font-semibold text-navy-900">Сфера застосування:</span> ${m.scope}</div>
             <div class="p-3 bg-slate-50 rounded-xl"><span class="font-semibold text-navy-900">Одиниці вимірювання:</span> ${m.units}</div>
           </div>
+          ${m.formulaHtml ? `<div class="math-box p-3.5 rounded-xl overflow-x-auto">${m.formulaHtml}</div>` : ''}
           <div>
-            <p class="font-semibold text-navy-900 mb-1">Покроковий алгоритм:</p>
+            <p class="font-semibold text-navy-900 mb-1.5">Покроковий алгоритм:</p>
             <ol class="space-y-1 pl-1">${stepsHtml}</ol>
           </div>
-          <div>
-            <p class="font-semibold text-navy-900 mb-1">Припущення та обмеження:</p>
-            <ul class="list-disc pl-5 space-y-1 text-slate-600">${assumpHtml}</ul>
+          ${pitfallsHtml ? `<div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80"><p class="font-semibold text-amber-950 mb-1">Незрозумілі місця та обмеження методичних рекомендацій:</p><ul class="list-disc pl-5 space-y-1 text-amber-900">${pitfallsHtml}</ul></div>` : ''}
+          ${m.workedExample ? `<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200/80"><p class="font-semibold text-navy-900 mb-1">Числовий приклад:</p><p class="text-slate-700">${m.workedExample}</p></div>` : ''}
+          ${tableHtml}
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+            <span><strong>Джерела:</strong> ${(m.references || []).join(' • ')}</span>
+            <span>${linksHtml}</span>
           </div>
-          <p class="text-[11px] text-slate-500 pt-1 border-t border-slate-100"><strong>Джерела:</strong> ${m.references.join(' • ')}</p>
         </div>
       </details>
     `;
