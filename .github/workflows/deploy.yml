@@ -1,4 +1,4 @@
-name: Validate & Deploy EcoShip Calc to GitHub Pages
+name: Validate & Deploy EcoShip Calc Pro to GitHub Pages
 
 on:
   push:
