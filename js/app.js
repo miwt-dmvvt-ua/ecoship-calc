@@ -1,3 +1,4 @@
+import { initRegistry } from './registry.js';
 import {
   calcEEDICore, calcCIICore, calcFuelEUCore,
   calcMRVCore, calcIWTCore, calcSulfurCore, calcNOxLimit
@@ -105,6 +106,7 @@ function fmt(n, d = 2) {
 }
 
 const tabTitles = {
+  registry: ['Реєстр суден і розрахунків', 'Збереження, пошук, експорт та резервні копії'],
   dashboard: ['Огляд та Довідник нормативів', 'Зведена панель показників вибраного судна та матриця IMO / EU / UA'],
   eedi: ['EEDI / EEXI (MARPOL Annex VI)', 'Індекси конструктивної енергоефективності та обмеження потужності (EPL / ShaPoLi)'],
   cii: ['CII — Carbon Intensity Indicator', 'Щорічний індекс вуглецеємності (AER), рейтинги A–E та прогноз до 2028 року'],
@@ -113,31 +115,8 @@ const tabTitles = {
   iwt: ['IWT — Внутрішні водні шляхи', 'Енергоефективність річкових суден (Закон № 1054-IX, ES-TRIN, Stage V)'],
   sulfur: ['Контроль сірки (ISO 8217:2024)', 'Перевірка відповідності палива за вмістом сірки та розрахунок викидів SOx'],
   nox: ['NOx Technical Code 2008', 'Граничні викиди оксидів азоту для двигунів Tier I, Tier II та Tier III'],
-  guide: ['Методика та Інструкція', 'Покроковий навчальний посібник, формули, приклад розрахунку та словник термінів']
+  guide: ['Методика та Інструкція', 'Покроковий порядок розрахунку, формули, приклад розрахунку та словник термінів']
 };
-
-function renderMatrix() {
-  const q = document.getElementById('matrix-search').value.toLowerCase();
-  const f = document.getElementById('matrix-filter').value;
-  const tbody = document.getElementById('matrix-tbody');
-  tbody.innerHTML = '';
-  MATRIX_DATA.filter(item => {
-    const matchLevel = f === 'all' || item.level === f;
-    const matchQ = item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.status.toLowerCase().includes(q);
-    return matchLevel && matchQ;
-  }).forEach(item => {
-    const badgeColor = item.level === 'IMO' ? 'bg-navy-800 text-white' : item.level === 'EU' ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800';
-    const tr = document.createElement('tr');
-    tr.className = 'hover:bg-slate-50 transition';
-    tr.innerHTML = `
-      <td class="py-3 px-4 font-semibold text-navy-900">${item.name}</td>
-      <td class="py-3 px-4 text-slate-600">${item.desc}</td>
-      <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-xs font-bold ${badgeColor}">${item.level}</span></td>
-      <td class="py-3 px-4 text-slate-700 font-medium">${item.status}</td>
-    `;
-    tbody.appendChild(tr);
-  });
-}
 
 function updateEEDI() {
   const r = calcEEDICore({
@@ -318,6 +297,9 @@ function updateMRV() {
 }
 
 function updateIWT() {
+  const v = id => parseFloat(document.getElementById(id)?.value) || 0;
+  const tkm = v('iwt-cargo') * v('iwt-dist');
+  document.getElementById('iwt-wtw').textContent = tkm > 0 ? fmt(v('iwt-fc') * 42700 * 90.8 / tkm, 1) : '—';
   const r = calcIWTCore({
     fc: parseFloat(document.getElementById('iwt-fc').value) || 0,
     cargo: parseFloat(document.getElementById('iwt-cargo').value) || 1,
@@ -582,7 +564,7 @@ function updateTools() {
     elNet.textContent = `${net >= 0 ? '+' : ''}${fmt(net, 1)} т CO₂-екв`;
     elNet.className = net >= 0 ? 'text-xl font-extrabold text-emerald-700' : 'text-xl font-extrabold text-rose-700';
   }
-  if (elSav) elSav.textContent = '≈ €' + fmt(penaltyAvoided * 1000, 0);
+  if (elSav) elSav.textContent = '≈ €' + fmt(penaltyAvoided / 2.4 * 640, 0);
 }
 
 
@@ -615,7 +597,7 @@ function renderMethodologies() {
     const cardHtml = `
       <details open class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <summary class="cursor-pointer px-5 py-3.5 bg-slate-50 hover:bg-slate-100 font-bold text-sm text-navy-900 flex items-center justify-between">
-          <span>Методика розрахунку (д.т.н.): ${m.title}</span>
+          <span>Методика розрахунку: ${m.title}</span>
           <span class="text-xs font-medium text-teal-accent">Згорнути / Розгорнути</span>
         </summary>
         <div class="p-5 space-y-4 text-xs text-slate-700 leading-relaxed">
@@ -659,6 +641,7 @@ async function init() {
   METHODOLOGIES_DATA = methJson.modules || [];
   renderMethodologies();
   bindUI();
+  initRegistry(showToast);
   renderMatrix();
   loadPreset('panamax');
   if (window.anime) {
@@ -666,4 +649,4 @@ async function init() {
   }
 }
 
-init();
+init().catch(e => { console.error(e); showToast('Не вдалося завантажити дані. Запустіть застосунок через start.bat або start.sh', 'error'); });

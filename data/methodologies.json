@@ -420,7 +420,7 @@
     {
       "id": "gnf",
       "title": "IMO Net-Zero Framework / GFI (огляд статусу 2026)",
-      "scope": "Глобальний підхід IMO Well-to-Wake (GFI) та економічні механізми (схвалено на MEPC 83, формальне прийняття відкладено на MEPC/ES.2 та MEPC 85).",
+      "scope": "Статус: не ухвалено. MEPC 85 (30.11–04.12.2026) не прийняв поправки; переговори тривають, цільова дата рішення — 2027 рік.",
       "units": "г CO₂-екв / МДж",
       "formulaHtml": "<strong>GFI</strong> = <div class=\"fraction\"><span class=\"num\">∑ (FC<sub>j</sub> · LCV<sub>j</sub> · WtW<sub>j</sub>)</span><span class=\"den\">∑ (FC<sub>j</sub> · LCV<sub>j</sub>)</span></div> &nbsp;|&nbsp; <strong>ZNZ орієнтир:</strong> ≤ 19.0 г CO₂-екв/МДж",
       "steps": [

@@ -42,9 +42,9 @@
   {
     "id": "imo-net-zero-gnf",
     "name": "IMO Net-Zero Framework (GFI / LCA)",
-    "desc": "Глобальний стандарт палива (GFI) та економічні механізми (статус переговорів MEPC 83–85).",
+    "desc": "Проєкт глобального стандарту GFI та економічного механізму. Переговори тривають; значення не є чинними вимогами.",
     "level": "IMO",
-    "status": "Проєкт / сценарне моделювання (2026)",
+    "status": "Не ухвалено (MEPC 85, грудень 2026)",
     "docCode": "MEPC 83 / MEPC 85 Draft",
     "url": "https://www.imo.org/en/mediacentre/hottopics/pages/faqs-the-imo-net-zero-framework.aspx",
     "moduleTab": "guide"

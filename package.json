@@ -3,7 +3,8 @@
   "version": "3.0.0",
   "description": "Максимально розширений модульний калькулятор екологоенергоефективності суден (EEDI/EEXI, CII, FuelEU/LCA, MRV/ETS, IWT, SOx, NOx Tier I-III) для GitHub Pages",
   "scripts": {
-    "validate": "python3 -c \"import glob, json; [json.load(open(f, encoding='utf-8')) for f in glob.glob('data/*.json')]; print('JSON OK')\""
+    "validate": "python3 -c \"import glob, json; [json.load(open(f, encoding='utf-8')) for f in glob.glob('data/*.json')]; print('JSON OK')\"",
+    "build:css": "npx tailwindcss@3.4.17 -c tailwind.config.js -i css/tailwind.src.css -o css/tailwind.css --minify"
   },
   "license": "MIT"
 }

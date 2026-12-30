@@ -21,9 +21,14 @@ export function calcCIICore({ type, year, fc, cf, dist, cap }, shipParams) {
   const z = shipParams.zFactors[String(year)] ?? 11;
   const attained = (fc * cf * 1e6) / (Math.max(1, cap) * Math.max(1, dist));
   const p = shipParams.eediCiiParams[type] || shipParams.eediCiiParams.bulk;
-  const ref = p.a * Math.pow(Math.max(1, cap), -p.c);
+  // MEPC.353(78) (G2) та MEPC.354(78) (G4)
+  let { a, c } = p.cii, refCap = Math.max(1, cap), d = [p.d1, p.d2, p.d3, p.d4];
+  if (type === 'bulk') refCap = Math.min(refCap, 279000);
+  if (type === 'general' && cap < 20000) { a = 588; c = 0.3885; }
+  if (type === 'gas' && cap >= 65000) { a = 14405e7; c = 2.071; d = [0.81, 0.91, 1.12, 1.44]; }
+  const ref = a * Math.pow(refCap, -c);
   const req = ref * (1 - z / 100);
-  const d1 = req * p.d1, d2 = req * p.d2, d3 = req * p.d3, d4 = req * p.d4;
+  const [d1, d2, d3, d4] = d.map(k => req * k);
   let rating = 'C', markerPct = 50;
   if (attained <= d1) { rating = 'A'; markerPct = 10; }
   else if (attained <= d2) { rating = 'B'; markerPct = 30; }

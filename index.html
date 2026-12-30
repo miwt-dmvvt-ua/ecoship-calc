@@ -4,39 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoShip Calc — Калькулятор екологоенергоефективності суден</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Tailwind Custom Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            950: '#07111e',
-                            900: '#0b192c',
-                            800: '#112240',
-                            700: '#1d3557',
-                        },
-                        teal: {
-                            accent: '#00a8cc',
-                            sea: '#2ec4b6',
-                        },
-                        workspace: '#f4f7f9',
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="./css/tailwind.css">
     <link rel="stylesheet" href="./css/style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
 </head>
@@ -137,6 +111,7 @@
                 <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 <span>NOx Technical Code 2008</span>
             </button>
+            <button class="nav-btn text-slate-300 px-3 py-2 rounded-lg text-sm font-semibold" data-tab="registry">Реєстр суден</button>
             <button data-tab="guide" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
                 <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                 <span>Методика та Інструкція</span>
@@ -160,7 +135,7 @@
     <!-- Main Workspace -->
     <main class="main-content flex-1 p-4 md:p-6 lg:p-8 max-w-full overflow-x-hidden">
         <!-- Print-Only Header -->
-        <div class="print-only mb-6 border-b-2 border-navy-900 pb-4">
+        <div class="print-only print-only mb-6 border-b-2 border-navy-900 pb-4">
             <h1 class="text-2xl font-bold text-navy-900">EcoShip Calc — Звіт про екологоенергоефективність судна</h1>
             <p class="text-sm text-slate-600" id="print-date">Дата формування: 30.12.2026</p>
         </div>
@@ -219,9 +194,9 @@
             </div>
 
             
-            <!-- PortSecurity-inspired Useful Tools Strip -->
+            <!-- Useful Tools Strip -->
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
-                <div class="portsec-card p-5 space-y-3">
+                <div class="ui-card p-5 space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-200 pb-2">
                         <h3 class="text-base font-bold text-navy-900">⚡ Експрес-конвертер палива → CO₂ та EUA</h3>
                         <span class="text-xs font-semibold text-teal-accent">Інструмент #1</span>
@@ -237,7 +212,7 @@
                     </div>
                 </div>
 
-                <div class="portsec-card p-5 space-y-3">
+                <div class="ui-card p-5 space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-200 pb-2">
                         <h3 class="text-base font-bold text-navy-900">🤝 Симулятор Pooling / Гнучкості FuelEU</h3>
                         <span class="text-xs font-semibold text-teal-accent">Інструмент #2</span>
@@ -733,6 +708,7 @@
                     </div>
                 </div>
             </div>
+            <div class="ui-card p-5">Транспортна інтенсивність Well-to-Wake (підхід ISO 14083, дизель 90.8 г CO₂-екв/МДж): <b id="iwt-wtw">—</b> г CO₂-екв/т·км</div>
         </section>
 
             <div id="iwt-methodology-box"></div>
@@ -825,16 +801,16 @@
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 space-y-4">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b pb-3">
                     <div>
-                        <h3 class="text-xl font-extrabold text-navy-900">Повна покрокова методика та інструкція для студента</h3>
+                        <h3 class="text-xl font-extrabold text-navy-900">Повна покрокова методика та інструкція користувача</h3>
                         <p class="text-sm text-slate-500">Як користуватися калькулятором, звідки беруться формули, які одиниці вимірювання перевіряти та як розв'язати типову задачу</p>
                     </div>
-                    <span class="px-3 py-1 rounded-full text-sm font-bold bg-teal-accent/15 text-teal-accent">Навчальний довідник</span>
+                    <span class="px-3 py-1 rounded-full text-sm font-bold bg-teal-accent/15 text-teal-accent">Довідник</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-sm">
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
                         <p class="font-bold text-navy-900 mb-1">Крок 1. Оберіть судно</p>
-                        <p class="text-slate-600">У лівій панелі оберіть один із 11 пресетів (балкери, танкери, контейнеровози, LNG, Ro-Ro, IWT) або введіть власні дані з паспорта судна.</p>
+                        <p class="text-slate-600">У верхній панелі оберіть один із 12 пресетів (балкери, танкери, контейнеровози, LNG, Ro-Ro, IWT) або введіть власні дані з паспорта судна.</p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
                         <p class="font-bold text-navy-900 mb-1">Крок 2. Перевірте одиниці</p>
@@ -846,14 +822,14 @@
                     </div>
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
                         <p class="font-bold text-navy-900 mb-1">Крок 4. Експортуйте звіт</p>
-                        <p class="text-slate-600">Збережіть результати у PDF (через друк) або JSON для лабораторної роботи, курсового проєкту чи службової записки.</p>
+                        <p class="text-slate-600">Збережіть результати у PDF (через друк) або JSON для службової записки, технічного звіту чи архіву судна.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Worked Student Example -->
+            <!-- Worked example -->
             <div class="bg-navy-900 text-white rounded-2xl p-6 shadow-md space-y-3">
-                <h4 class="text-base font-bold text-teal-sea">Приклад розрахунку (як для лабораторної роботи): Балкер Panamax 75 000 DWT</h4>
+                <h4 class="text-base font-bold text-teal-sea">Приклад розрахунку: Балкер Panamax 75 000 DWT</h4>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-200">
                     <div class="bg-navy-800/80 p-4 rounded-xl space-y-1.5">
                         <p class="font-bold text-white">1. CII (AER) — річна вуглецеємність:</p>
@@ -887,6 +863,22 @@
             </div>
         </section>
 
+        <section id="tab-registry" class="module-panel hidden space-y-4">
+            <div class="ui-card p-5 space-y-4">
+                <div class="flex flex-wrap gap-3 items-end">
+                    <label class="flex-1 min-w-[14rem]">Назва судна або IMO-номер<input id="reg-name" class="field-input" maxlength="80"></label>
+                    <button id="reg-save" class="ui-btn ui-btn-primary">Зберегти розрахунок</button>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <input id="reg-search" class="field-input flex-1 min-w-[14rem]" placeholder="Пошук у реєстрі" aria-label="Пошук у реєстрі">
+                    <button id="reg-csv" class="ui-btn">Експорт в Excel (CSV)</button>
+                    <button id="reg-backup" class="ui-btn">Резервна копія</button>
+                    <label class="ui-btn cursor-pointer">Відновити<input id="reg-restore" type="file" accept=".json" class="hidden"></label>
+                </div>
+                <div class="overflow-x-auto"><table class="ui-table w-full text-left"><thead><tr><th>Судно</th><th>Збережено</th><th>EEDI</th><th>CII</th><th>FuelEU</th><th>Дії</th></tr></thead><tbody id="reg-body"></tbody></table></div>
+            </div>
+            <div class="ui-card p-5"><h3 class="font-bold mb-2">Журнал дій</h3><ul id="reg-log" class="space-y-1 text-slate-600"></ul></div>
+        </section>
     </main>
 
     <!-- Application Logic -->
