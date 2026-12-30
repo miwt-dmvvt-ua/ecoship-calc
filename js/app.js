@@ -1,3 +1,4 @@
+import { initGlossary } from './glossary.js';
 import { initUI } from './ui.js';
 import { initEco } from './eco.js';
 import { initRegistry } from './registry.js';
@@ -646,6 +647,7 @@ async function init() {
   Object.assign(tabTitles, initEco({ ...eco, shipParams: SHIP_PARAMS, fuels: EF_DATA.fueleuFuels, target: y => EF_DATA.fueleuTargets[y] ?? 89.34, ports: (await (await fetch('./data/port-rates.json', { cache: 'no-store' })).json()).ports }));
   bindUI();
   initUI(SHIP_PARAMS);
+  initGlossary();
   initRegistry(showToast);
   renderMatrix();
   loadPreset('panamax');
