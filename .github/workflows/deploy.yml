@@ -1,57 +1,18 @@
-
-
-name: Validate & Deploy EcoShip Calc Pro to GitHub Pages
-
+name: Тести та публікація
 on:
-  push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
+  push: {branches: [main]}
   workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
+permissions: {contents: read, pages: write, id-token: write}
 jobs:
-  validate-data:
+  deploy:
     runs-on: ubuntu-latest
+    environment: github-pages
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Validate JSON regulatory configs
-        run: |
-          for file in data/*.json; do
-            echo "Checking $file..."
-            python3 -m json.tool "$file" > /dev/null
-          done
-          echo "All regulatory JSON files are valid."
-
-  build-and-deploy:
-    needs: validate-data
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload static artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: node --test tests/*.test.mjs
+      - run: npm run build:css
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: .}
+      - uses: actions/deploy-pages@v4
