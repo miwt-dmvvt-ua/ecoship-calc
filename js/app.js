@@ -6,6 +6,7 @@ import {
 let MATRIX_DATA = [];
 let SHIP_PARAMS = null;
 let EF_DATA = null;
+let METHODOLOGIES_DATA = [];
 let ciiChartInstance = null;
 let fueleuChartInstance = null;
 
@@ -418,15 +419,61 @@ function bindUI() {
   });
 }
 
+
+function renderMethodologies() {
+  const map = {
+    eedi: 'eedi-methodology-box',
+    cii: 'cii-methodology-box',
+    fueleu: 'fueleu-methodology-box',
+    mrv_ets: 'mrv-methodology-box',
+    iwt: 'iwt-methodology-box',
+    sulfur: 'sulfur-methodology-box',
+    nox: 'nox-methodology-box'
+  };
+  METHODOLOGIES_DATA.forEach(m => {
+    const el = document.getElementById(map[m.id]);
+    if (!el) return;
+    const stepsHtml = m.steps.map((s, i) => `<li><span class="font-semibold text-navy-900">${i + 1}.</span> ${s}</li>`).join('');
+    const assumpHtml = m.assumptions.map(a => `<li>${a}</li>`).join('');
+    el.innerHTML = `
+      <details class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <summary class="cursor-pointer px-5 py-3.5 bg-slate-50 hover:bg-slate-100 font-bold text-sm text-navy-900 flex items-center justify-between">
+          <span>Детальна методика розрахунку: ${m.title}</span>
+          <span class="text-xs font-medium text-teal-accent">Розгорнути</span>
+        </summary>
+        <div class="p-5 space-y-3 text-xs text-slate-700">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3 bg-slate-50 rounded-xl"><span class="font-semibold text-navy-900">Сфера застосування:</span> ${m.scope}</div>
+            <div class="p-3 bg-slate-50 rounded-xl"><span class="font-semibold text-navy-900">Одиниці вимірювання:</span> ${m.units}</div>
+          </div>
+          <div>
+            <p class="font-semibold text-navy-900 mb-1">Покроковий алгоритм:</p>
+            <ol class="space-y-1 pl-1">${stepsHtml}</ol>
+          </div>
+          <div>
+            <p class="font-semibold text-navy-900 mb-1">Припущення та обмеження:</p>
+            <ul class="list-disc pl-5 space-y-1 text-slate-600">${assumpHtml}</ul>
+          </div>
+          <p class="text-[11px] text-slate-500 pt-1 border-t border-slate-100"><strong>Джерела:</strong> ${m.references.join(' • ')}</p>
+        </div>
+      </details>
+    `;
+  });
+}
+
 async function init() {
-  const [regsRes, spRes, efRes] = await Promise.all([
+  const [regsRes, spRes, efRes, methRes] = await Promise.all([
     fetch('./data/regulations.json'),
     fetch('./data/ship-parameters.json'),
-    fetch('./data/emission-factors.json')
+    fetch('./data/emission-factors.json'),
+    fetch('./data/methodologies.json')
   ]);
   MATRIX_DATA = await regsRes.json();
   SHIP_PARAMS = await spRes.json();
   EF_DATA = await efRes.json();
+  const methJson = await methRes.json();
+  METHODOLOGIES_DATA = methJson.modules || [];
+  renderMethodologies();
   bindUI();
   renderMatrix();
   loadPreset('panamax');
