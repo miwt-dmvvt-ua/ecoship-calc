@@ -1,0 +1,72 @@
+{
+ "checked": "30.12.2026",
+ "zoneSource": "https://ww2.eagle.org/en/rules-and-resources/regulatory-updates/emission-control-areas.html",
+ "zones": [
+  [
+   "Балтійське море",
+   "SOx, PM, NOx",
+   "2015-01-01"
+  ],
+  [
+   "Північне море та Ла-Манш",
+   "SOx, PM, NOx",
+   "2015-01-01"
+  ],
+  [
+   "Північноамериканський",
+   "SOx, PM, NOx",
+   "2015-01-01"
+  ],
+  [
+   "Карибський (США)",
+   "SOx, PM, NOx",
+   "2015-01-01"
+  ],
+  [
+   "Середземне море",
+   "SOx, PM",
+   "2025-05-01"
+  ],
+  [
+   "Канадська Арктика",
+   "SOx, PM, NOx",
+   "2027-03-01"
+  ],
+  [
+   "Норвезьке море",
+   "SOx, PM, NOx",
+   "2027-03-01"
+  ],
+  [
+   "Північно-Східна Атлантика",
+   "SOx, PM, NOx",
+   "2028-09-01"
+  ]
+ ],
+ "screening": [
+  [
+   "War & Sanctions (ГУР МО України)",
+   "https://war-sanctions.gur.gov.ua/"
+  ],
+  [
+   "Санкційна карта ЄС",
+   "https://www.sanctionsmap.eu/"
+  ],
+  [
+   "OFAC Sanctions Search (США)",
+   "https://sanctionssearch.ofac.treas.gov/"
+  ],
+  [
+   "UK Sanctions List",
+   "https://www.gov.uk/government/publications/the-uk-sanctions-list"
+  ],
+  [
+   "Black Sea MOU: перевірки та затримання",
+   "https://www.bsmou.org/"
+  ],
+  [
+   "Paris MOU: перевірки та заборони",
+   "https://parismou.org/"
+  ]
+ ]
+}

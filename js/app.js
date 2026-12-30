@@ -1,3 +1,4 @@
+import { initEco } from './eco.js';
 import { initRegistry } from './registry.js';
 import {
   calcEEDICore, calcCIICore, calcFuelEUCore,
@@ -640,6 +641,8 @@ async function init() {
   const methJson = await methRes.json();
   METHODOLOGIES_DATA = methJson.modules || [];
   renderMethodologies();
+  const eco = await (await fetch('./data/eco.json', { cache: 'no-store' })).json();
+  Object.assign(tabTitles, initEco({ ...eco, shipParams: SHIP_PARAMS }));
   bindUI();
   initRegistry(showToast);
   renderMatrix();

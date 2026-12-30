@@ -1,0 +1,22 @@
+{
+ "sources": [
+  {
+   "name": "Наказ № 316 про портові збори",
+   "url": "https://zakon.rada.gov.ua/laws/show/z0930-13",
+   "ok": true,
+   "checked": ""
+  },
+  {
+   "name": "Райони ECA (ABS)",
+   "url": "https://ww2.eagle.org/en/rules-and-resources/regulatory-updates/emission-control-areas.html",
+   "ok": true,
+   "checked": ""
+  },
+  {
+   "name": "Норвезьке море та Атлантика (DNV)",
+   "url": "https://www.dnv.com/news/2026/north-east-atlantic-joins-the-expanding-network-of-ecas/",
+   "ok": true,
+   "checked": ""
+  }
+ ]
+}
