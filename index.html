@@ -90,8 +90,15 @@
             <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Швидкий пресет судна</label>
             <select id="preset-select" class="w-full bg-navy-950 border border-navy-700 text-sm text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-accent transition">
                 <option value="panamax">🚢 Балкер Panamax 75 000 DWT</option>
+                <option value="handysize">🚢 Балкер Handysize 32 000 DWT</option>
+                <option value="capesize">🚢 Балкер Capesize 180 000 DWT</option>
                 <option value="container">📦 Контейнеровоз 4 500 TEU</option>
+                <option value="feeder">📦 Фідерний контейнеровоз 1 400 TEU</option>
                 <option value="tanker">🛢️ Танкер MR 50 000 DWT</option>
+                <option value="vlcc">🛢️ Танкер VLCC 300 000 DWT</option>
+                <option value="lng">❄️ Газовоз LNG 174 000 м³</option>
+                <option value="roro">🚚 Ро-Ро вантажний 14 000 DWT</option>
+                <option value="general">⚓ Суховантаж (General Cargo) 9 500 DWT</option>
                 <option value="iwt">⛴️ Річковий суховантаж (IWT) 3 000 т</option>
             </select>
         </div>
@@ -129,6 +136,10 @@
             <button data-tab="nox" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
                 <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 <span>NOx Technical Code 2008</span>
+            </button>
+            <button data-tab="guide" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                <span>Методика та Інструкція</span>
             </button>
         </nav>
 
@@ -772,6 +783,74 @@
         </section>
             <div id="nox-methodology-box"></div>
         </section>
+
+        <!-- ==================== MODULE 9: STUDENT GUIDE & FULL METHODOLOGY ==================== -->
+        <section id="tab-guide" class="module-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b pb-3">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-navy-900">Повна покрокова методика та інструкція для студента</h3>
+                        <p class="text-xs text-slate-500">Як користуватися калькулятором, звідки беруться формули, які одиниці вимірювання перевіряти та як розв'язати типову задачу</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-accent/15 text-teal-accent">Навчальний довідник</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-bold text-navy-900 mb-1">Крок 1. Оберіть судно</p>
+                        <p class="text-slate-600">У лівій панелі оберіть один із 11 пресетів (балкери, танкери, контейнеровози, LNG, Ro-Ro, IWT) або введіть власні дані з паспорта судна.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-bold text-navy-900 mb-1">Крок 2. Перевірте одиниці</p>
+                        <p class="text-slate-600">Паливо — у тоннах (т), потужність — у кВт, швидкість — у вузлах, відстань — у морських милях (або км для річки).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-bold text-navy-900 mb-1">Крок 3. Проаналізуйте ліміт</p>
+                        <p class="text-slate-600">Порівняйте фактичний показник (Attained) з нормативним (Required). Для CII дивіться шкалу A–E, для FuelEU — баланс CB і штраф.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-bold text-navy-900 mb-1">Крок 4. Експортуйте звіт</p>
+                        <p class="text-slate-600">Збережіть результати у PDF (через друк) або JSON для лабораторної роботи, курсового проєкту чи службової записки.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Worked Student Example -->
+            <div class="bg-navy-900 text-white rounded-2xl p-6 shadow-md space-y-3">
+                <h4 class="text-base font-bold text-teal-sea">Приклад розрахунку (як для лабораторної роботи): Балкер Panamax 75 000 DWT</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-200">
+                    <div class="bg-navy-800/80 p-4 rounded-xl space-y-1.5">
+                        <p class="font-bold text-white">1. CII (AER) — річна вуглецеємність:</p>
+                        <p>• Витрата VLSFO: FC = 5 800 т, C<sub>F</sub> = 3.114 ⇒ викиди = 5 800 × 3.114 = 18 061.2 т CO₂.</p>
+                        <p>• Транспортна робота: DWT × D<sub>t</sub> = 75 000 × 65 000 = 4.875×10⁹ т·миль.</p>
+                        <p>• AER = (18 061.2 × 10⁶) / (4.875×10⁹) ≈ <b>3.71 г CO₂/(DWT·миля)</b>.</p>
+                    </div>
+                    <div class="bg-navy-800/80 p-4 rounded-xl space-y-1.5">
+                        <p class="font-bold text-white">2. SOx — викиди сірки в зоні SECA (ліміт 0.10%):</p>
+                        <p>• Нехай FC = 500 т, S = 0.08%.</p>
+                        <p>• SOx = 500 × 20 × 0.08 = <b>800 кг SO₂</b>.</p>
+                        <p>• Висновок: 0.08% ≤ 0.10% ⇒ норматив виконано.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic All Methodologies Container -->
+            <div id="guide-all-methodologies" class="space-y-4"></div>
+
+            <!-- Glossary for Students -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+                <h4 class="text-base font-bold text-navy-900 mb-3">Короткий словник термінів (для захисту роботи)</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700">
+                    <div class="p-3 bg-slate-50 rounded-xl"><b>C<sub>F</sub></b> — коефіцієнт перерахунку палива в CO₂ (Tank-to-Wake, IMO DCS / MRV).</div>
+                    <div class="p-3 bg-slate-50 rounded-xl"><b>WtW (Well-to-Wake)</b> — повний цикл: видобуток, доставка палива + спалювання на судні.</div>
+                    <div class="p-3 bg-slate-50 rounded-xl"><b>AER</b> — Annual Efficiency Ratio (річне відношення викидів до DWT·миля).</div>
+                    <div class="p-3 bg-slate-50 rounded-xl"><b>EPL / ShaPoLi</b> — обмеження потужності головного двигуна / вального генератора для виконання EEXI.</div>
+                    <div class="p-3 bg-slate-50 rounded-xl"><b>CB (Compliance Balance)</b> — баланс відповідності FuelEU Maritime (профіцит або дефіцит у т CO₂-екв).</div>
+                    <div class="p-3 bg-slate-50 rounded-xl"><b>EUA</b> — European Union Allowance (квота на викиди парникових газів у системі EU ETS).</div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Application Logic -->

@@ -18,6 +18,20 @@ const PRESETS = {
     iwtFc: 18, iwtCargo: 3000, iwtDist: 850, noxRpm: 105,
     fuels: [{ id: 'vlsfo', mass: 1200 }]
   },
+  handysize: {
+    name: 'Балкер Handysize 32 000 DWT',
+    type: 'bulk', cap: 32000, pme: 6200, pae: 450, vref: 13.5, sfcMe: 172, sfcAe: 208, peff: 0, red: 20, fuelCf: '3.114',
+    ciiFc: 3400, ciiDist: 52000, mrvFc: 720, mrvDist: 4100, mrvCargo: 28000,
+    iwtFc: 18, iwtCargo: 3000, iwtDist: 850, noxRpm: 125,
+    fuels: [{ id: 'vlsfo', mass: 720 }]
+  },
+  capesize: {
+    name: 'Балкер Capesize 180 000 DWT',
+    type: 'bulk', cap: 180000, pme: 16800, pae: 900, vref: 14.5, sfcMe: 164, sfcAe: 200, peff: 400, red: 20, fuelCf: '3.114',
+    ciiFc: 11200, ciiDist: 78000, mrvFc: 2300, mrvDist: 6200, mrvCargo: 162000,
+    iwtFc: 18, iwtCargo: 3000, iwtDist: 850, noxRpm: 92,
+    fuels: [{ id: 'vlsfo', mass: 2300 }]
+  },
   container: {
     name: 'Контейнеровоз 4 500 TEU',
     type: 'container', cap: 52000, pme: 31000, pae: 2400, vref: 21.5, sfcMe: 165, sfcAe: 200, peff: 500, red: 30, fuelCf: '3.114',
@@ -25,12 +39,47 @@ const PRESETS = {
     iwtFc: 18, iwtCargo: 3000, iwtDist: 850, noxRpm: 104,
     fuels: [{ id: 'vlsfo', mass: 2600 }, { id: 'b100', mass: 500 }]
   },
+  feeder: {
+    name: 'Фідерний контейнеровоз 1 400 TEU',
+    type: 'container', cap: 18500, pme: 11500, pae: 950, vref: 18.5, sfcMe: 171, sfcAe: 206, peff: 0, red: 25, fuelCf: '3.206',
+    ciiFc: 7400, ciiDist: 68000, mrvFc: 1100, mrvDist: 3800, mrvCargo: 14000,
+    iwtFc: 18, iwtCargo: 3000, iwtDist: 850, noxRpm: 138,
+    fuels: [{ id: 'mgo', mass: 1100 }]
+  },
   tanker: {
     name: 'Танкер MR 50 000 DWT',
     type: 'tanker', cap: 50000, pme: 7800, pae: 580, vref: 14.0, sfcMe: 170, sfcAe: 205, peff: 0, red: 20, fuelCf: '3.114',
     ciiFc: 4600, ciiDist: 58000, mrvFc: 950, mrvDist: 4800, mrvCargo: 44000,
     iwtFc: 18, iwtCargo: 3000, iwtDist: 850, noxRpm: 127,
     fuels: [{ id: 'mgo', mass: 950 }]
+  },
+  vlcc: {
+    name: 'Танкер VLCC 300 000 DWT',
+    type: 'tanker', cap: 300000, pme: 22500, pae: 1100, vref: 15.2, sfcMe: 162, sfcAe: 198, peff: 600, red: 20, fuelCf: '3.114',
+    ciiFc: 16400, ciiDist: 82000, mrvFc: 3400, mrvDist: 7500, mrvCargo: 270000,
+    iwtFc: 18, iwtCargo: 3000, iwtDist: 850, noxRpm: 84,
+    fuels: [{ id: 'vlsfo', mass: 3400 }]
+  },
+  lng: {
+    name: 'Газовоз LNG 174 000 м³',
+    type: 'gas', cap: 92000, pme: 26500, pae: 1800, vref: 19.5, sfcMe: 158, sfcAe: 190, peff: 0, red: 30, fuelCf: '2.750',
+    ciiFc: 14200, ciiDist: 86000, mrvFc: 2500, mrvDist: 6900, mrvCargo: 76000,
+    iwtFc: 18, iwtCargo: 3000, iwtDist: 850, noxRpm: 98,
+    fuels: [{ id: 'lng', mass: 2500 }]
+  },
+  roro: {
+    name: 'Ро-Ро вантажний (Ro-Ro Cargo) 14 000 DWT',
+    type: 'roro', cap: 14000, pme: 13200, pae: 1050, vref: 19.0, sfcMe: 174, sfcAe: 205, peff: 0, red: 20, fuelCf: '3.206',
+    ciiFc: 8200, ciiDist: 64000, mrvFc: 1400, mrvDist: 4200, mrvCargo: 9500,
+    iwtFc: 18, iwtCargo: 3000, iwtDist: 850, noxRpm: 450,
+    fuels: [{ id: 'mgo', mass: 1400 }]
+  },
+  general: {
+    name: 'Суховантаж (General Cargo) 9 500 DWT',
+    type: 'general', cap: 9500, pme: 3600, pae: 320, vref: 12.8, sfcMe: 180, sfcAe: 210, peff: 0, red: 15, fuelCf: '3.206',
+    ciiFc: 1850, ciiDist: 42000, mrvFc: 340, mrvDist: 2600, mrvCargo: 8200,
+    iwtFc: 18, iwtCargo: 3000, iwtDist: 850, noxRpm: 600,
+    fuels: [{ id: 'mgo', mass: 340 }]
   },
   iwt: {
     name: 'Річковий суховантаж (IWT) 3 000 т',
@@ -63,7 +112,8 @@ const tabTitles = {
   mrv: ['EU MRV (2015/757) та EU ETS', '4 обов’язкові показники моніторингу та розрахунок квот EUA'],
   iwt: ['IWT — Внутрішні водні шляхи', 'Енергоефективність річкових суден (Закон № 1054-IX, ES-TRIN, Stage V)'],
   sulfur: ['Контроль сірки (ISO 8217:2024)', 'Перевірка відповідності палива за вмістом сірки та розрахунок викидів SOx'],
-  nox: ['NOx Technical Code 2008', 'Граничні викиди оксидів азоту для двигунів Tier I, Tier II та Tier III']
+  nox: ['NOx Technical Code 2008', 'Граничні викиди оксидів азоту для двигунів Tier I, Tier II та Tier III'],
+  guide: ['Методика та Інструкція', 'Покроковий навчальний посібник, формули, приклад розрахунку та словник термінів']
 };
 
 function renderMatrix() {
@@ -430,16 +480,17 @@ function renderMethodologies() {
     sulfur: 'sulfur-methodology-box',
     nox: 'nox-methodology-box'
   };
+  const guideAll = document.getElementById('guide-all-methodologies');
+  if (guideAll) guideAll.innerHTML = '';
+
   METHODOLOGIES_DATA.forEach(m => {
-    const el = document.getElementById(map[m.id]);
-    if (!el) return;
     const stepsHtml = m.steps.map((s, i) => `<li><span class="font-semibold text-navy-900">${i + 1}.</span> ${s}</li>`).join('');
     const assumpHtml = m.assumptions.map(a => `<li>${a}</li>`).join('');
-    el.innerHTML = `
-      <details class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+    const cardHtml = `
+      <details open class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <summary class="cursor-pointer px-5 py-3.5 bg-slate-50 hover:bg-slate-100 font-bold text-sm text-navy-900 flex items-center justify-between">
-          <span>Детальна методика розрахунку: ${m.title}</span>
-          <span class="text-xs font-medium text-teal-accent">Розгорнути</span>
+          <span>Методика розрахунку: ${m.title}</span>
+          <span class="text-xs font-medium text-teal-accent">Згорнути / Розгорнути</span>
         </summary>
         <div class="p-5 space-y-3 text-xs text-slate-700">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -458,6 +509,9 @@ function renderMethodologies() {
         </div>
       </details>
     `;
+    const el = document.getElementById(map[m.id]);
+    if (el) el.innerHTML = cardHtml;
+    if (guideAll) guideAll.insertAdjacentHTML('beforeend', cardHtml);
   });
 }
 
