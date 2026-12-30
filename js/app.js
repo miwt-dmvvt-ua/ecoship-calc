@@ -445,6 +445,13 @@ function bindUI() {
     window.print();
   });
 
+  document.getElementById('close-modal-btn')?.addEventListener('click', closeModal);
+  document.getElementById('info-modal')?.addEventListener('click', e => { if (e.target.id === 'info-modal') closeModal(); });
+  ['tool-fc', 'tool-cf', 'tool-eua', 'pool-deficit', 'pool-surplus'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', updateTools);
+    document.getElementById(id)?.addEventListener('change', updateTools);
+  });
+  updateTools();
   document.getElementById('export-json-btn').addEventListener('click', () => {
     const payload = {
       app: 'EcoShip Calc Pro',
@@ -470,7 +477,7 @@ function bindUI() {
 
 
 function refreshActiveModule(tab) {
-  if (tab === 'dashboard') { renderMatrix(); updateEEDI(); updateCII(); updateFuelEU(); updateMRV(); }
+  if (tab === 'dashboard') { renderMatrix(); updateEEDI(); updateCII(); updateFuelEU(); updateMRV(); updateTools(); }
   if (tab === 'eedi') updateEEDI();
   if (tab === 'cii') { updateCII(); if (ciiChartInstance) ciiChartInstance.resize(); }
   if (tab === 'fueleu') { updateFuelEU(); if (fueleuChartInstance) fueleuChartInstance.resize(); }
@@ -480,6 +487,104 @@ function refreshActiveModule(tab) {
   if (tab === 'nox') updateNOx();
   if (tab === 'guide') renderMethodologies();
 }
+
+
+const CALC_DIAGRAMS = {
+  eedi: `<svg viewBox="0 0 760 155" class="diagram-svg" role="img" aria-label="Схема розрахунку EEDI та EEXI">
+    <rect x="18" y="24" width="165" height="50" rx="8" fill="#0d2b49"/><text x="100" y="45" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">1. Пропульсія (P, SFC)</text><text x="100" y="63" fill="#7dd3fc" font-size="10.5" text-anchor="middle">ME 75% MCR + AE + PTI</text>
+    <rect x="18" y="88" width="165" height="46" rx="8" fill="#0f4c64"/><text x="100" y="108" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">2. Паливо (C_F) − Eff</text><text x="100" y="125" fill="#99f6e4" font-size="10.5" text-anchor="middle">Tank-to-Wake енергопристрої</text>
+    <path d="M188 49 L245 77 L188 111" fill="none" stroke="#007791" stroke-width="2.5"/>
+    <rect x="250" y="45" width="170" height="64" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><text x="335" y="72" fill="#0c4a6e" font-size="12.5" font-weight="800" text-anchor="middle">Attained EEDI / EEXI</text><text x="335" y="94" fill="#0369a1" font-size="11" text-anchor="middle">г CO₂ / (Capacity · V_ref)</text>
+    <line x1="425" y1="77" x2="475" y2="77" stroke="#0d2b49" stroke-width="2.5"/>
+    <rect x="480" y="32" width="260" height="90" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="610" y="56" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">Порівняння з Req = a·Cap^(−c)·(1−X%)</text><text x="610" y="80" fill="#059669" font-size="11.5" font-weight="700" text-anchor="middle">Attained ≤ Req → PASS</text><text x="610" y="103" fill="#dc2626" font-size="11.5" font-weight="700" text-anchor="middle">Attained &gt; Req → EPL / ShaPoLi</text>
+  </svg>`,
+  cii: `<svg viewBox="0 0 760 140" class="diagram-svg" role="img" aria-label="Схема розрахунку рейтингу CII">
+    <rect x="18" y="28" width="190" height="76" rx="10" fill="#0d2b49"/><text x="113" y="55" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">IMO DCS / MRV Дані</text><text x="113" y="75" fill="#bae6fd" font-size="11" text-anchor="middle">∑(FC_j · C_Fj), D_t, Cap</text><text x="113" y="93" fill="#5eead4" font-size="10.5" text-anchor="middle">AER = CO₂·10⁶ / (Cap·D_t)</text>
+    <line x1="215" y1="66" x2="265" y2="66" stroke="#007791" stroke-width="2.5"/>
+    <rect x="270" y="28" width="210" height="76" rx="10" fill="#f1f5f9" stroke="#0f4c64" stroke-width="1.5"/><text x="375" y="55" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">Межі d1..d4 (MEPC.400)</text><text x="375" y="76" fill="#334155" font-size="11" text-anchor="middle">Req = Ref · (1 − Z/100)</text><text x="375" y="94" fill="#007791" font-size="10.5" text-anchor="middle">Z(2026)=11%, Z(2027)=13.625%</text>
+    <line x1="485" y1="66" x2="535" y2="66" stroke="#007791" stroke-width="2.5"/>
+    <rect x="540" y="28" width="202" height="76" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/><text x="641" y="56" fill="#065f46" font-size="12.5" font-weight="800" text-anchor="middle">Рейтинг A – E</text><text x="641" y="78" fill="#b45309" font-size="10.5" text-anchor="middle">D×3 або E×1 → SEEMP Part III</text>
+  </svg>`
+};
+
+function openModal(title, bodyHtml) {
+  const modal = document.getElementById('info-modal');
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = bodyHtml;
+  modal.classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('info-modal').classList.add('hidden');
+}
+
+function renderMatrix() {
+  const q = (document.getElementById('matrix-search').value || '').toLowerCase();
+  const f = document.getElementById('matrix-filter').value;
+  const tbody = document.getElementById('matrix-tbody');
+  tbody.innerHTML = '';
+  MATRIX_DATA.filter(item => {
+    const matchLevel = f === 'all' || item.level === f;
+    const matchQ = item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.status.toLowerCase().includes(q);
+    return matchLevel && matchQ;
+  }).forEach(item => {
+    const badgeColor = item.level === 'IMO' ? 'bg-navy-800 text-white' : item.level === 'EU' ? 'bg-sky-100 text-sky-900' : 'bg-amber-100 text-amber-900';
+    const tr = document.createElement('tr');
+    tr.className = 'border-b border-slate-200';
+    tr.innerHTML = `
+      <td class="py-3.5 px-4 font-semibold text-navy-900">${item.name}<div class="text-xs text-slate-500 font-normal mt-0.5">${item.docCode || ''}</div></td>
+      <td class="py-3.5 px-4 text-slate-700">${item.desc}</td>
+      <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-md text-xs font-bold ${badgeColor}">${item.level}</span></td>
+      <td class="py-3.5 px-4 text-slate-800 font-medium">${item.status}</td>
+      <td class="py-3.5 px-4 whitespace-nowrap space-x-2" onclick="event.stopPropagation()">
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 hover:bg-sky-100 text-xs font-semibold border border-sky-200">Документ ↗</a>
+        <button type="button" class="open-mod-btn inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-navy-900 hover:bg-slate-200 text-xs font-semibold" data-tab="${item.moduleTab || 'guide'}">Калькулятор</button>
+      </td>
+    `;
+    tr.addEventListener('click', () => {
+      openModal(item.name, `
+        <div class="space-y-3 text-sm text-slate-700">
+          <p><strong>Код документа:</strong> ${item.docCode || '—'}</p>
+          <p><strong>Рівень регулювання:</strong> ${item.level} • <strong>Статус:</strong> ${item.status}</p>
+          <p><strong>Опис:</strong> ${item.desc}</p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-navy-900 text-white font-semibold hover:bg-navy-800">Відкрити офіційне джерело ↗</a>
+            <button type="button" onclick="closeModal(); document.querySelector('.nav-btn[data-tab=\'${item.moduleTab || 'guide'}\']')?.click();" class="px-4 py-2 rounded-xl bg-teal-accent text-white font-semibold">Перейти до модуля</button>
+          </div>
+        </div>
+      `);
+    });
+    tr.querySelector('.open-mod-btn').addEventListener('click', () => {
+      document.querySelector(`.nav-btn[data-tab="${item.moduleTab || 'guide'}"]`)?.click();
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+function updateTools() {
+  const fc = parseFloat(document.getElementById('tool-fc')?.value) || 0;
+  const cf = parseFloat(document.getElementById('tool-cf')?.value) || 3.114;
+  const euaPrice = parseFloat(document.getElementById('tool-eua')?.value) || 70;
+  const co2 = fc * cf;
+  const cost = co2 * euaPrice;
+  const elCo2 = document.getElementById('tool-co2-out');
+  const elCost = document.getElementById('tool-cost-out');
+  if (elCo2) elCo2.textContent = fmt(co2, 1) + ' т CO₂';
+  if (elCost) elCost.textContent = '€' + fmt(cost, 0);
+
+  const defCb = parseFloat(document.getElementById('pool-deficit')?.value) || 0;
+  const surCb = parseFloat(document.getElementById('pool-surplus')?.value) || 0;
+  const net = surCb - defCb;
+  const penaltyAvoided = Math.min(defCb, surCb) * 2.4; // орієнтовна економія € тис.
+  const elNet = document.getElementById('pool-net-out');
+  const elSav = document.getElementById('pool-savings-out');
+  if (elNet) {
+    elNet.textContent = `${net >= 0 ? '+' : ''}${fmt(net, 1)} т CO₂-екв`;
+    elNet.className = net >= 0 ? 'text-xl font-extrabold text-emerald-700' : 'text-xl font-extrabold text-rose-700';
+  }
+  if (elSav) elSav.textContent = '≈ €' + fmt(penaltyAvoided * 1000, 0);
+}
+
 
 function renderMethodologies() {
   const map = {
@@ -506,6 +611,7 @@ function renderMethodologies() {
     }
     const linksHtml = (m.links || []).map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="text-teal-accent hover:underline font-medium">${l.label} ↗</a>`).join(' • ');
 
+    const diagHtml = CALC_DIAGRAMS[m.id] ? `<div class="mt-2">${CALC_DIAGRAMS[m.id]}</div>` : '';
     const cardHtml = `
       <details open class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <summary class="cursor-pointer px-5 py-3.5 bg-slate-50 hover:bg-slate-100 font-bold text-sm text-navy-900 flex items-center justify-between">
@@ -524,6 +630,7 @@ function renderMethodologies() {
           </div>
           ${pitfallsHtml ? `<div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80"><p class="font-semibold text-amber-950 mb-1">Незрозумілі місця та обмеження методичних рекомендацій:</p><ul class="list-disc pl-5 space-y-1 text-amber-900">${pitfallsHtml}</ul></div>` : ''}
           ${m.workedExample ? `<div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200/80"><p class="font-semibold text-navy-900 mb-1">Числовий приклад:</p><p class="text-slate-700">${m.workedExample}</p></div>` : ''}
+          ${diagHtml}
           ${tableHtml}
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
             <span><strong>Джерела:</strong> ${(m.references || []).join(' • ')}</span>
