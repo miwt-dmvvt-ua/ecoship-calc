@@ -4,7 +4,9 @@ import { initEco } from './eco.js';
 import { initRegistry } from './registry.js';
 import {
   calcEEDICore, calcCIICore, calcFuelEUCore,
-  calcMRVCore, calcIWTCore, calcSulfurCore, calcNOxLimit
+  calcMRVCore, calcIWTCore, calcSulfurCore, calcNOxLimit,
+  seempRequiredSeries, seempCapRequired, SEEMP_MEASURES_CATALOGUE,
+  buildCompliancePackage
 } from './engine.js';
 
 let MATRIX_DATA = [];
@@ -112,12 +114,13 @@ const tabTitles = {
   registry: ['Реєстр суден і розрахунків', 'Збереження, пошук, експорт та резервні копії'],
   dashboard: ['Огляд та Довідник нормативів', 'Зведена панель показників вибраного судна та матриця IMO / EU / UA'],
   eedi: ['EEDI / EEXI (MARPOL Annex VI)', 'Індекси конструктивної енергоефективності та обмеження потужності (EPL / ShaPoLi)'],
-  cii: ['CII — Carbon Intensity Indicator', 'Щорічний індекс вуглецеємності (AER), рейтинги A–E та прогноз до 2030 року'],
-  fueleu: ['FuelEU Maritime & IMO LCA', 'Інтенсивність викидів парникових газів Well-to-Wake (г CO₂-екв/МДж)'],
-  mrv: ['EU MRV (2015/757) та EU ETS', '4 обов’язкові показники моніторингу та розрахунок квот EUA'],
+  cii: ['CII — Carbon Intensity Indicator', 'AER з корекціями MEPC.355(78), рейтинги A–E, Z-factors до 2030'],
+  fueleu: ['FuelEU Maritime & IMO LCA', 'WtW інтенсивність, compliance balance, штраф з ескалацією дефіциту'],
+  mrv: ['EU MRV (2015/757) та EU ETS', 'Показники MRV, EUA з 2026 (100% + CH₄/N₂O), scope 50%/100%'],
   iwt: ['IWT — Внутрішні водні шляхи', 'Енергоефективність річкових суден (Закон № 1054-IX, ES-TRIN, Stage V)'],
   sulfur: ['Контроль сірки (ISO 8217:2024)', 'Перевірка відповідності палива за вмістом сірки та розрахунок викидів SOx'],
   nox: ['NOx Technical Code 2008', 'Граничні викиди оксидів азоту для двигунів Tier I, Tier II та Tier III'],
+  seemp: ['SEEMP Part III', 'Required CII на 3 роки, CAP, implementation measures, прогноз після заходів'],
   guide: ['Методика та Інструкція', 'Покроковий порядок розрахунку, формули, приклад розрахунку та словник термінів']
 };
 
@@ -165,12 +168,19 @@ function updateEEDI() {
 function updateCII() {
   const type = document.getElementById('eedi-ship-type').value;
   const year = parseInt(document.getElementById('cii-year').value, 10);
+  const corrections = {
+    fi: parseFloat(document.getElementById('cii-fi')?.value) || 1,
+    fm: parseFloat(document.getElementById('cii-fm')?.value) || 1,
+    fc: parseFloat(document.getElementById('cii-fc-corr')?.value) || 1,
+    fj: parseFloat(document.getElementById('cii-fj')?.value) || 1
+  };
   const r = calcCIICore({
     type, year,
     fc: parseFloat(document.getElementById('cii-fc').value) || 0,
     cf: parseFloat(document.getElementById('cii-cf').value) || 3.114,
     dist: parseFloat(document.getElementById('cii-dist').value) || 1,
-    cap: parseFloat(document.getElementById('cii-cap').value) || 1
+    cap: parseFloat(document.getElementById('cii-cap').value) || 1,
+    corrections
   }, SHIP_PARAMS);
 
   document.getElementById('cii-attained-text').textContent = fmt(r.attained, 2);
@@ -179,6 +189,13 @@ function updateCII() {
   document.getElementById('cii-d2').textContent = fmt(r.d2, 2);
   document.getElementById('cii-d3').textContent = fmt(r.d3, 2);
   document.getElementById('cii-d4').textContent = fmt(r.d4, 2);
+  const hint = document.getElementById('cii-uncorrected-hint');
+  if (hint) {
+    const same = Math.abs(r.attained - r.uncorrected) < 1e-6;
+    hint.textContent = same
+      ? `Без корекцій AER = ${fmt(r.uncorrected, 2)} (корекції = 1.0)`
+      : `Без корекцій AER = ${fmt(r.uncorrected, 2)} → з корекціями ${fmt(r.attained, 2)}`;
+  }
 
   const colorMap = {
     A: 'bg-emerald-600 text-white', B: 'bg-emerald-400 text-white',
@@ -194,8 +211,11 @@ function updateCII() {
   kBadge.className = `px-3 py-0.5 rounded-full text-xs font-extrabold ${colorMap[r.rating]}`;
   kBadge.textContent = r.rating;
 
-  const years = [2024, 2025, 2026, 2027, 2028];
-  const reqSeries = years.map(y => Number((r.ref * (1 - SHIP_PARAMS.zFactors[String(y)] / 100)).toFixed(2)));
+  const years = [2024, 2025, 2026, 2027, 2028, 2029, 2030];
+  const reqSeries = years.map(y => {
+    const z = SHIP_PARAMS.zFactors[String(y)] ?? 11;
+    return Number((r.ref * (1 - z / 100)).toFixed(2));
+  });
   const attSeries = years.map(() => Number(r.attained.toFixed(2)));
   if (ciiChartInstance) ciiChartInstance.destroy();
   ciiChartInstance = new Chart(document.getElementById('ciiChart').getContext('2d'), {
@@ -239,10 +259,12 @@ function updateFuelEU() {
     id: el.querySelector('.fuel-type').value,
     mass: parseFloat(el.querySelector('.fuel-mass').value) || 0
   }));
+  const deficitYears = parseInt(document.getElementById('fueleu-deficit-years')?.value || '0', 10);
   const r = calcFuelEUCore({
     year: document.getElementById('fueleu-year').value,
     opsMwh: parseFloat(document.getElementById('fueleu-ops').value) || 0,
-    rows
+    rows,
+    consecutiveDeficitYears: deficitYears
   }, EF_DATA);
 
   document.getElementById('fueleu-actual').textContent = `${fmt(r.actual, 2)} г/МДж`;
@@ -251,7 +273,10 @@ function updateFuelEU() {
   const cbEl = document.getElementById('fueleu-cb');
   cbEl.textContent = `${r.cbTonnes >= 0 ? '+' : ''}${fmt(r.cbTonnes, 1)}`;
   cbEl.className = r.cbTonnes >= 0 ? 'text-base font-bold text-emerald-600' : 'text-base font-bold text-rose-600';
-  document.getElementById('fueleu-penalty').textContent = '€' + fmt(r.penalty, 0);
+  const penLabel = r.deficitYears > 0 && r.penalty > 0
+    ? `€${fmt(r.penalty, 0)} (×${fmt(r.surchargeFactor, 1)})`
+    : '€' + fmt(r.penalty, 0);
+  document.getElementById('fueleu-penalty').textContent = penLabel;
   document.getElementById('fueleu-penalty-box').className = r.penalty > 0
     ? 'p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-center'
     : 'p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-center';
@@ -285,9 +310,11 @@ function updateMRV() {
     dist: parseFloat(document.getElementById('mrv-dist').value) || 1,
     cargo: parseFloat(document.getElementById('mrv-cargo').value) || 1,
     cf: parseFloat(document.getElementById('mrv-cf').value) || 3.114,
-    voy: parseFloat(document.getElementById('ets-voyage').value) || 0.5,
+    voy: 1,
     phase: parseFloat(document.getElementById('ets-phase').value) || 1.0,
-    price: parseFloat(document.getElementById('ets-price').value) || 70
+    price: parseFloat(document.getElementById('ets-price').value) || 70,
+    scopeFactor: parseFloat(document.getElementById('ets-voyage').value) || 0.5,
+    includeNonCO2: (document.getElementById('ets-nonco2')?.value ?? '1') === '1'
   });
   document.getElementById('mrv-f-d').textContent = fmt(r.fPerD, 1);
   document.getElementById('mrv-f-w').textContent = fmt(r.fPerW, 2);
@@ -297,6 +324,67 @@ function updateMRV() {
   document.getElementById('ets-cost').textContent = '€' + fmt(r.cost, 0);
   document.getElementById('kpi-ets-val').textContent = '€' + fmt(r.cost, 0);
   document.getElementById('kpi-ets-t').textContent = fmt(r.allowances, 0);
+}
+
+function updateSEEMP() {
+  if (!SHIP_PARAMS) return;
+  const type = document.getElementById('eedi-ship-type')?.value || 'bulk';
+  const cap = parseFloat(document.getElementById('cii-cap')?.value || document.getElementById('eedi-capacity')?.value) || 75000;
+  const baseYear = parseInt(document.getElementById('seemp-base-year')?.value || '2026', 10);
+  const series = seempRequiredSeries({ type, cap, baseYear }, SHIP_PARAMS);
+  const tbody = document.getElementById('seemp-series-body');
+  if (tbody) {
+    tbody.innerHTML = series.map(s => `<tr class="border-b border-slate-100">
+      <td class="py-2 font-semibold">${s.year}</td>
+      <td>${fmt(s.z, 3)}</td>
+      <td class="font-bold text-navy-900">${fmt(s.required, 3)}</td>
+      <td>${fmt(s.d1, 3)}</td><td>${fmt(s.d2, 3)}</td><td>${fmt(s.d3, 3)}</td><td>${fmt(s.d4, 3)}</td>
+    </tr>`).join('');
+  }
+
+  const histRaw = (document.getElementById('seemp-history')?.value || '').split(/[,;\s]+/).map(x => x.trim().toUpperCase()).filter(Boolean);
+  const capInfo = seempCapRequired(histRaw);
+  const capBox = document.getElementById('seemp-cap-box');
+  if (capBox) {
+    if (capInfo.required) {
+      capBox.className = 'p-3 rounded-xl text-sm font-semibold bg-rose-50 text-rose-800 border border-rose-200';
+      capBox.textContent = 'CAP потрібен: ' + capInfo.reason;
+    } else {
+      capBox.className = 'p-3 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+      capBox.textContent = 'CAP не потрібен (немає E або D×3).';
+    }
+  }
+
+  const measuresEl = document.getElementById('seemp-measures');
+  if (measuresEl && !measuresEl.dataset.ready) {
+    measuresEl.innerHTML = SEEMP_MEASURES_CATALOGUE.map(m => `
+      <label class="flex items-start gap-2 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+        <input type="checkbox" class="seemp-measure mt-1" data-id="${m.id}" data-min="${m.savingMin}" data-max="${m.savingMax}">
+        <span><span class="font-semibold text-navy-900">${m.name}</span><br>
+        <span class="text-xs text-slate-500">${m.type} · орієнтовно ${m.savingMin}–${m.savingMax}% FC</span></span>
+      </label>`).join('');
+    measuresEl.dataset.ready = '1';
+    measuresEl.querySelectorAll('.seemp-measure').forEach(cb => cb.addEventListener('change', () => {
+      const checked = [...measuresEl.querySelectorAll('.seemp-measure:checked')];
+      const mid = checked.reduce((s, el) => s + (parseFloat(el.dataset.min) + parseFloat(el.dataset.max)) / 2, 0);
+      const pctEl = document.getElementById('seemp-saving-pct');
+      if (pctEl && checked.length) pctEl.value = Math.min(40, Math.round(mid * 10) / 10);
+      updateSEEMP();
+    }));
+  }
+
+  const year = parseInt(document.getElementById('cii-year')?.value || String(baseYear), 10);
+  const fc = parseFloat(document.getElementById('cii-fc')?.value) || 0;
+  const cf = parseFloat(document.getElementById('cii-cf')?.value) || 3.114;
+  const dist = parseFloat(document.getElementById('cii-dist')?.value) || 1;
+  const saving = Math.max(0, parseFloat(document.getElementById('seemp-saving-pct')?.value) || 0) / 100;
+  const now = calcCIICore({ type, year, fc, cf, dist, cap }, SHIP_PARAMS);
+  const after = calcCIICore({ type, year, fc: fc * (1 - saving), cf, dist, cap }, SHIP_PARAMS);
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('seemp-aer-now', fmt(now.attained, 2));
+  set('seemp-aer-after', fmt(after.attained, 2));
+  set('seemp-rating-now', now.rating);
+  set('seemp-rating-after', after.rating);
 }
 
 function updateIWT() {
@@ -418,12 +506,15 @@ function bindUI() {
   document.getElementById('add-fuel-row-btn').addEventListener('click', () => addFuelRow('b100', 200));
   document.getElementById('fueleu-year').addEventListener('change', updateFuelEU);
   document.getElementById('fueleu-ops').addEventListener('input', updateFuelEU);
-  document.querySelectorAll('.eedi-input').forEach(el => el.addEventListener('input', () => { updateEEDI(); updateCII(); }));
-  document.querySelectorAll('.cii-input').forEach(el => el.addEventListener('input', updateCII));
+  document.getElementById('fueleu-deficit-years')?.addEventListener('change', updateFuelEU);
+  document.querySelectorAll('.eedi-input').forEach(el => el.addEventListener('input', () => { updateEEDI(); updateCII(); updateSEEMP(); }));
+  document.querySelectorAll('.cii-input').forEach(el => el.addEventListener('input', () => { updateCII(); updateSEEMP(); }));
   document.querySelectorAll('.mrv-input').forEach(el => el.addEventListener('input', updateMRV));
   document.querySelectorAll('.iwt-input').forEach(el => el.addEventListener('input', updateIWT));
   document.querySelectorAll('.sul-input').forEach(el => el.addEventListener('input', updateSulfur));
   document.querySelectorAll('.nox-input').forEach(el => el.addEventListener('input', updateNOx));
+  document.querySelectorAll('.seemp-input').forEach(el => el.addEventListener('input', updateSEEMP));
+  document.querySelectorAll('.seemp-input').forEach(el => el.addEventListener('change', updateSEEMP));
 
   document.getElementById('export-pdf-btn').addEventListener('click', () => {
     document.getElementById('print-date').textContent = `Дата формування: ${new Date().toLocaleDateString('uk-UA')} • Судно: ${document.getElementById('active-ship-label').textContent}`;
@@ -438,25 +529,66 @@ function bindUI() {
   });
   updateTools();
   document.getElementById('export-json-btn').addEventListener('click', () => {
-    const payload = {
-      app: 'EcoShip Calc Pro',
-      version: SHIP_PARAMS.version,
-      date: new Date().toISOString(),
-      vessel: document.getElementById('active-ship-label').textContent,
-      eedi: { attained: document.getElementById('res-eedi-attained').textContent, required: document.getElementById('res-eedi-req').textContent },
-      cii: { rating: document.getElementById('cii-rating-badge').textContent, attained: document.getElementById('cii-attained-text').textContent },
-      fueleu: { actual_wtw: document.getElementById('fueleu-actual').textContent, penalty: document.getElementById('fueleu-penalty').textContent },
-      eu_ets: { allowances: document.getElementById('ets-allowances').textContent, cost: document.getElementById('ets-cost').textContent },
-      nox: { limit: document.getElementById('nox-limit').textContent, verdict: document.getElementById('nox-verdict').textContent }
-    };
+    const type = document.getElementById('eedi-ship-type')?.value;
+    const year = parseInt(document.getElementById('cii-year')?.value || '2026', 10);
+    const payload = buildCompliancePackage(
+      {
+        vessel: {
+          label: document.getElementById('active-ship-label')?.textContent,
+          type,
+          capacity: parseFloat(document.getElementById('cii-cap')?.value) || null,
+          pme: parseFloat(document.getElementById('eedi-pme')?.value) || null
+        },
+        period: { year, reportingNote: 'Single-period snapshot from calculator inputs' }
+      },
+      {
+        eedi: {
+          attained: document.getElementById('res-eedi-attained')?.textContent,
+          required: document.getElementById('res-eedi-req')?.textContent,
+          verdict: document.getElementById('eedi-verdict-box')?.textContent
+        },
+        cii: {
+          rating: document.getElementById('cii-rating-badge')?.textContent,
+          attained: document.getElementById('cii-attained-text')?.textContent,
+          required: document.getElementById('cii-req-text')?.textContent,
+          corrections: {
+            fi: document.getElementById('cii-fi')?.value,
+            fm: document.getElementById('cii-fm')?.value,
+            fc: document.getElementById('cii-fc-corr')?.value,
+            fj: document.getElementById('cii-fj')?.value
+          }
+        },
+        fueleu: {
+          actual: document.getElementById('fueleu-actual')?.textContent,
+          target: document.getElementById('fueleu-target')?.textContent,
+          complianceBalance_t: document.getElementById('fueleu-cb')?.textContent,
+          penalty: document.getElementById('fueleu-penalty')?.textContent,
+          deficitYears: document.getElementById('fueleu-deficit-years')?.value
+        },
+        mrv: {
+          allowances: document.getElementById('ets-allowances')?.textContent,
+          cost: document.getElementById('ets-cost')?.textContent,
+          phase: document.getElementById('ets-phase')?.value,
+          scope: document.getElementById('ets-voyage')?.value
+        },
+        seemp: {
+          history: document.getElementById('seemp-history')?.value,
+          capBox: document.getElementById('seemp-cap-box')?.textContent,
+          aerNow: document.getElementById('seemp-aer-now')?.textContent,
+          aerAfter: document.getElementById('seemp-aer-after')?.textContent,
+          ratingAfter: document.getElementById('seemp-rating-after')?.textContent
+        }
+      },
+      `Data files version: ship-params ${SHIP_PARAMS?.version || 'n/a'}; factors ${EF_DATA?.version || 'n/a'}. Indicative only — not a substitute for RO/THETIS verification.`
+    );
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `ecoship-pro-report-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `ecoship-compliance-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('JSON-звіт успішно завантажено!');
+    showToast('Compliance package (JSON) завантажено');
   });
 }
 
@@ -470,6 +602,7 @@ function refreshActiveModule(tab) {
   if (tab === 'iwt') updateIWT();
   if (tab === 'sulfur') updateSulfur();
   if (tab === 'nox') updateNOx();
+  if (tab === 'seemp') updateSEEMP();
   if (tab === 'guide') renderMethodologies();
 }
 

@@ -23,3 +23,37 @@ test('FuelEU: WtW і штраф', () => {
   near(r.penalty, Math.abs(r.cbTonnes) * 1e6 / (r.actual * 41000) * 2400, 1);
 });
 test('NOx Tier III при 105 об/хв', () => near(E.calcNOxLimit({ rpm: 105, tier: 'tier3' }, ef.noxLimits), 3.4));
+
+test('CII corrections change attained', () => {
+  const base = E.calcCIICore({ type: 'bulk', year: 2026, fc: 1000, cf: 3.114, dist: 10000, cap: 75000 }, ships);
+  const corr = E.calcCIICore({ type: 'bulk', year: 2026, fc: 1000, cf: 3.114, dist: 10000, cap: 75000, corrections: { fi: 1.1, fm: 1, fc: 1, fj: 1 } }, ships);
+  assert.ok(corr.attained < base.attained);
+  near(corr.uncorrected, base.attained);
+});
+
+test('FuelEU consecutive deficit surcharge', () => {
+  const r0 = E.calcFuelEUCore({ year: 2025, opsMwh: 0, rows: [{ id: 'vlsfo', mass: 1000 }], consecutiveDeficitYears: 0 }, ef);
+  const r2 = E.calcFuelEUCore({ year: 2025, opsMwh: 0, rows: [{ id: 'vlsfo', mass: 1000 }], consecutiveDeficitYears: 2 }, ef);
+  if (r0.penalty > 0) near(r2.penalty, r0.penalty * 1.2, 1);
+});
+
+test('SEEMP CAP triggers', () => {
+  assert.equal(E.seempCapRequired(['C', 'B']).required, false);
+  assert.equal(E.seempCapRequired(['E']).required, true);
+  assert.equal(E.seempCapRequired(['D', 'D', 'D']).required, true);
+  assert.equal(E.seempCapRequired(['C', 'D', 'D']).required, false);
+});
+
+test('SEEMP required series length 3', () => {
+  const s = E.seempRequiredSeries({ type: 'bulk', cap: 75000, baseYear: 2026 }, ships);
+  assert.equal(s.length, 3);
+  assert.equal(s[0].year, 2026);
+  assert.ok(s[2].required < s[0].required);
+});
+
+test('MRV scope and non-CO2', () => {
+  const full = E.calcMRVCore({ fc: 1000, dist: 5000, cargo: 50000, cf: 3.114, voy: 1, phase: 1, price: 70, scopeFactor: 1, includeNonCO2: true });
+  const half = E.calcMRVCore({ fc: 1000, dist: 5000, cargo: 50000, cf: 3.114, voy: 1, phase: 1, price: 70, scopeFactor: 0.5, includeNonCO2: true });
+  near(half.allowances, full.allowances * 0.5, 0.1);
+  assert.ok(full.co2eq >= full.co2);
+});

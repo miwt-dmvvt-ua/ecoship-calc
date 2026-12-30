@@ -1,48 +1,50 @@
-# EcoShip Calc Pro — Максимально розширена версія для GitHub Pages
+# EcoShip Calc Pro v4 — Professional compliance calculator
 
-Професійний інженерно-морський веб-додаток із **8 повними модулями**, **нативними математичними формулами** та **модульною архітектурою (`data/*.json` + `js/engine.js` + `js/app.js`)**.
+Інженерно-морський веб-додаток для **EEDI/EEXI, CII (з корекціями), FuelEU Maritime, EU MRV/ETS, SEEMP Part III, IWT, SOx, NOx**. Орієнтований на роботу технічного суперінтенданта та compliance-офісу: єдиний профіль судна, індикативні розрахунки вартості та план дій.
 
-## Структура репозиторію
+> **Важливо:** результати — **індикативні інженерні розрахунки**. Вони не замінюють верифікацію RO / class, подання до THETIS-MRV чи юридичний advice. Перед аудитом звіряйте фактори з актуальними MEPC / EU текстами та `data/*.json`.
+
+## Модулі
+
+1. **Огляд і нормативи** — KPI + матриця IMO / EU / UA
+2. **EEDI / EEXI** — attained/required, EPL / ShaPoLi
+3. **CII** — AER, рейтинги A–E, **корекційні фактори MEPC.355(78)** (fi, fm, fc, fj), Z до 2030 (MEPC.400(83))
+4. **FuelEU Maritime** — WtW multi-fuel, OPS, compliance balance, **штраф з +10%/рік дефіциту**
+5. **EU MRV & EU ETS** — 4 показники MRV, EUA (phase-in, scope 50%/100%, CH4/N2O з 2026)
+6. **SEEMP Part III** — required CII на 3 роки, CAP (E×1 / D×3), catalogue measures, прогноз AER після % економії
+7. **IWT** — річкові судна
+8. **SOx / NOx** — сірка та Technical Code 2008
+9. **Реєстр** — localStorage, CSV, backup
+10. **Методика** — формули та глосарій
+
+## Архітектура
+
 ```text
-ecoship-calc-pro/
-├── .github/workflows/deploy.yml   # Авто-валідація JSON + деплой на GitHub Pages
-├── data/
-│   ├── regulations.json           # Реєстр 19 нормативів IMO / EU / UA
-│   ├── ship-parameters.json       # Референсні лінії EEDI/CII (a, c, d1–d4) та z-фактори
-│   └── emission-factors.json      # C_F, LCV, WtT, TtW, WtW та NOx Tier I–III
-├── css/style.css                  # Інженерно-морська тема + дроби + @media print
-├── js/engine.js                   # Чисте математичне ядро (ES Module)
-├── js/app.js                      # UI-контролер, Chart.js, anime.js, пресети
-├── index.html                     # Повний інтерфейс (8 модулів)
-├── package.json
-└── README.md
+data/*.json          # нормативи, фактори, Z, палива
+js/engine.js         # математичне ядро (ES module) v4
+js/app.js            # UI, Chart.js, пресети, експорт compliance package
+js/registry.js       # реєстр суден
+index.html           # інтерфейс
+tests/engine.test.mjs
 ```
-
-## 8 інженерних модулів
-1. **Огляд та Нормативи** — KPI-картки + матриця з пошуком і фільтром (`IMO / EU / UA`).
-2. **EEDI / EEXI (MARPOL Annex VI)** — повна нативна формула, `PASS / FAIL` та розрахунок **EPL / ShaPoLi**.
-3. **CII (Рейтинг A–E)** — шкала `d1–d4`, маркер рейтингу та прогноз на 2024–2028 роки.
-4. **FuelEU Maritime & IMO LCA** — конструктор мульти-палива + берегове живлення OPS, `Compliance Balance`, штраф та графік до 2050 року.
-5. **EU MRV (2015/757) & EU ETS** — 4 обов'язкові показники + фінансове навантаження EUA (вкл. 100% з 2026).
-6. **IWT (Річкові судна)** — `g CO₂/т·км`, перевірка `Stage V / ES-TRIN` та екологічна марка.
-7. **Контроль сірки (SOx)** — відповідність `ISO 8217:2024` / `Директива 2016/802/ЄС`.
-8. **NOx Technical Code 2008** — розрахунок граничних викидів **Tier I / Tier II / Tier III** за обертами двигуна $n$ (об/хв).
-
-## Як оновлювати законодавство
-Відредагуйте відповідний JSON-файл у папці `data/` прямо через веб-інтерфейс GitHub — GitHub Actions автоматично перевірить синтаксис і оновить сайт на GitHub Pages.
 
 ## Запуск
 
-`start.bat` (Windows) або `./start.sh`, потрібен Python 3. Пряме відкриття index.html не працює (ES-модулі).
+Потрібен локальний HTTP (ES modules): `start.bat` або `./start.sh` (Python 3).
 
-## Стилі
+CSS: `npm run build:css` після зміни класів Tailwind.
 
-Після зміни класів: `npm run build:css`.
+## Експорт
 
-## Автоматична перевірка джерел
+**Export JSON** формує compliance package v4: судно, період, EEDI, CII (+corrections), FuelEU, ETS, SEEMP snapshot, disclaimer і версії data-файлів.
 
-Курс НБУ запитується під час відкриття вкладки. `.github/workflows/check-sources.yml` щодня фіксує зміни на сторінках джерел; значення в `data/eco.json` оновлюються вручну після перевірки. У налаштуваннях репозиторію дозвольте Actions запис (Read and write permissions).
+## Обмеження (свідомо)
 
-## Публікація та тести
+- Корекції CII — спрощена модель множників; повний MEPC.355 потребує деталізації по рейсах.
+- FuelEU banking/pooling не моделюється (balance + penalty + escalator).
+- Немає live-імпорту noon reports — дані вручну або через реєстр.
+- EU ETS scope — один коефіцієнт на пакет даних.
 
-Settings → Pages → Source: **GitHub Actions**. Кожен push у `main` запускає тести й публікує сайт; за невдалих тестів публікації не буде. Ставки портів можна один раз внести в `data/port-rates.json`.
+## Ліцензія
+
+MIT
