@@ -1,3 +1,4 @@
+import { initUI } from './ui.js';
 import { initEco } from './eco.js';
 import { initRegistry } from './registry.js';
 import {
@@ -110,7 +111,7 @@ const tabTitles = {
   registry: ['Реєстр суден і розрахунків', 'Збереження, пошук, експорт та резервні копії'],
   dashboard: ['Огляд та Довідник нормативів', 'Зведена панель показників вибраного судна та матриця IMO / EU / UA'],
   eedi: ['EEDI / EEXI (MARPOL Annex VI)', 'Індекси конструктивної енергоефективності та обмеження потужності (EPL / ShaPoLi)'],
-  cii: ['CII — Carbon Intensity Indicator', 'Щорічний індекс вуглецеємності (AER), рейтинги A–E та прогноз до 2028 року'],
+  cii: ['CII — Carbon Intensity Indicator', 'Щорічний індекс вуглецеємності (AER), рейтинги A–E та прогноз до 2030 року'],
   fueleu: ['FuelEU Maritime & IMO LCA', 'Інтенсивність викидів парникових газів Well-to-Wake (г CO₂-екв/МДж)'],
   mrv: ['EU MRV (2015/757) та EU ETS', '4 обов’язкові показники моніторингу та розрахунок квот EUA'],
   iwt: ['IWT — Внутрішні водні шляхи', 'Енергоефективність річкових суден (Закон № 1054-IX, ES-TRIN, Stage V)'],
@@ -644,6 +645,7 @@ async function init() {
   const eco = await (await fetch('./data/eco.json', { cache: 'no-store' })).json();
   Object.assign(tabTitles, initEco({ ...eco, shipParams: SHIP_PARAMS, fuels: EF_DATA.fueleuFuels, target: y => EF_DATA.fueleuTargets[y] ?? 89.34, ports: (await (await fetch('./data/port-rates.json', { cache: 'no-store' })).json()).ports }));
   bindUI();
+  initUI(SHIP_PARAMS);
   initRegistry(showToast);
   renderMatrix();
   loadPreset('panamax');

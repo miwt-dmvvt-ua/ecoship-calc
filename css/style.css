@@ -95,3 +95,22 @@ input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px s
 }
 @media screen { .print-only { display: none !important; } }
 @media print { .print-only { display: block !important; } }
+/* Групи меню */
+.nav-groups { display: flex; flex-wrap: wrap; gap: .4rem; flex: 0 0 100%; padding-bottom: .4rem; border-bottom: 1px solid #1d3557; margin-bottom: .25rem; }
+.nav-groups button { padding: .35rem .9rem; border-radius: 99px; border: 1px solid #475569; color: #e2e8f0; font-weight: 600; }
+.nav-groups button[aria-pressed=true] { background: #e2e8f0; color: #0f2744; }
+.nav-btn[hidden] { display: none !important; }
+/* Темна тема */
+@media screen {
+  html.dark { color-scheme: dark; }
+  .dark body { background: #0b1220; color: #e2e8f0; }
+  .dark main :is(.bg-white, .ui-card, .bg-slate-50, .bg-slate-100, .math-box, summary) { background: #152036; border-color: #334155; }
+  .dark main :is(.text-navy-900, .text-slate-800, .text-slate-700, h2, h3, summary span) { color: #f1f5f9; }
+  .dark main :is(.text-slate-600, .text-slate-500) { color: #a8b8d0; }
+  .dark main :is(input, select, .ui-btn) { background: #0b1220; color: #f1f5f9; border-color: #64748b; }
+  .dark main :is(.bg-sky-50, .bg-amber-50\/70, .bg-sky-50\/70) { background: #1b2b47; color: #e2e8f0; }
+  .dark main .text-amber-900, .dark main .text-amber-950 { color: #fde68a; }
+  .dark main a.underline { color: #7dd3fc; }
+  .dark .ui-table tbody tr:hover { background: #1e2d4a; }
+}
+@media screen { .dark main #active-ship-label { color: #f1f5f9; } }
