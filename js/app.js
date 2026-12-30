@@ -64,7 +64,7 @@ const PRESETS = {
   },
   lng: {
     name: 'Газовоз LNG 174 000 м³',
-    type: 'gas', cap: 92000, pme: 26500, pae: 1800, vref: 19.5, sfcMe: 158, sfcAe: 190, peff: 0, red: 30, fuelCf: '2.750',
+    type: 'lng', cap: 92000, pme: 26500, pae: 1800, vref: 19.5, sfcMe: 158, sfcAe: 190, peff: 0, red: 30, fuelCf: '2.750',
     ciiFc: 14200, ciiDist: 86000, mrvFc: 2500, mrvDist: 6900, mrvCargo: 76000,
     iwtFc: 18, iwtCargo: 3000, iwtDist: 850, noxRpm: 98,
     fuels: [{ id: 'lng', mass: 2500 }]
@@ -642,7 +642,7 @@ async function init() {
   METHODOLOGIES_DATA = methJson.modules || [];
   renderMethodologies();
   const eco = await (await fetch('./data/eco.json', { cache: 'no-store' })).json();
-  Object.assign(tabTitles, initEco({ ...eco, shipParams: SHIP_PARAMS }));
+  Object.assign(tabTitles, initEco({ ...eco, shipParams: SHIP_PARAMS, fuels: EF_DATA.fueleuFuels, target: y => EF_DATA.fueleuTargets[y] ?? 89.34, ports: (await (await fetch('./data/port-rates.json', { cache: 'no-store' })).json()).ports }));
   bindUI();
   initRegistry(showToast);
   renderMatrix();
