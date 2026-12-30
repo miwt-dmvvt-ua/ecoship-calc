@@ -1,28 +1,32 @@
-# EcoShip Calc — Калькулятор екологоенергоефективності суден
+# EcoShip Calc Pro — Максимально розширена версія для GitHub Pages
 
-Статичний веб-додаток (SPA) для інженерів-суперінтендантів, фахівців морської адміністрації та екологічного аудиту. Повністю готовий до автоматичного розгортання на **GitHub Pages**.
+Професійний інженерно-морський веб-додаток із **8 повними модулями**, **нативними математичними формулами** та **модульною архітектурою (`data/*.json` + `js/engine.js` + `js/app.js`)**.
 
-## Структура проєкту
-
+## Структура репозиторію
 ```text
-ecoship-calc/
+ecoship-calc-pro/
 ├── .github/workflows/deploy.yml   # Авто-валідація JSON + деплой на GitHub Pages
 ├── data/
-│   ├── regulations.json           # Реєстр IMO / EU / UA
-│   ├── emission-factors.json      # C_F, LCV, WtT, TtW (FuelEU / MARPOL)
-│   └── cii-parameters.json        # Референсні лінії CII (a, c, d1–d4)
-├── css/style.css                  # Інженерно-морська тема + @media print
-├── js/engine.js                   # Математичне ядро (EEDI, EEXI, CII, FuelEU, MRV, ETS, IWT)
-├── js/app.js                      # UI-контролер, Chart.js, anime.js
-└── index.html                     # Головна сторінка
+│   ├── regulations.json           # Реєстр 19 нормативів IMO / EU / UA
+│   ├── ship-parameters.json       # Референсні лінії EEDI/CII (a, c, d1–d4) та z-фактори
+│   └── emission-factors.json      # C_F, LCV, WtT, TtW, WtW та NOx Tier I–III
+├── css/style.css                  # Інженерно-морська тема + дроби + @media print
+├── js/engine.js                   # Чисте математичне ядро (ES Module)
+├── js/app.js                      # UI-контролер, Chart.js, anime.js, пресети
+├── index.html                     # Повний інтерфейс (8 модулів)
+├── package.json
+└── README.md
 ```
 
-## Як оновлювати законодавство та методики
+## 8 інженерних модулів
+1. **Огляд та Нормативи** — KPI-картки + матриця з пошуком і фільтром (`IMO / EU / UA`).
+2. **EEDI / EEXI (MARPOL Annex VI)** — повна нативна формула, `PASS / FAIL` та розрахунок **EPL / ShaPoLi**.
+3. **CII (Рейтинг A–E)** — шкала `d1–d4`, маркер рейтингу та прогноз на 2024–2028 роки.
+4. **FuelEU Maritime & IMO LCA** — конструктор мульти-палива + берегове живлення OPS, `Compliance Balance`, штраф та графік до 2050 року.
+5. **EU MRV (2015/757) & EU ETS** — 4 обов'язкові показники + фінансове навантаження EUA (вкл. 100% з 2026).
+6. **IWT (Річкові судна)** — `g CO₂/т·км`, перевірка `Stage V / ES-TRIN` та екологічна марка.
+7. **Контроль сірки (SOx)** — відповідність `ISO 8217:2024` / `Директива 2016/802/ЄС`.
+8. **NOx Technical Code 2008** — розрахунок граничних викидів **Tier I / Tier II / Tier III** за обертами двигуна $n$ (об/хв).
 
-Щоб оновити коефіцієнти викидів, цільові показники FuelEU чи параметри CII — відредагуйте відповідний JSON-файл у папці `data/`. Workflow автоматично перевірить синтаксис JSON і перепублікує сайт на GitHub Pages.
-
-## Деплой на GitHub Pages
-
-1. Створіть репозиторій на GitHub та завантажте вміст цього архіву в гілку `main`.
-2. Перейдіть у **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Дочекайтесь завершення workflow `Validate & Deploy EcoShip Calc to GitHub Pages`.
+## Як оновлювати законодавство
+Відредагуйте відповідний JSON-файл у папці `data/` прямо через веб-інтерфейс GitHub — GitHub Actions автоматично перевірить синтаксис і оновить сайт на GitHub Pages.

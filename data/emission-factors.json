@@ -1,74 +1,104 @@
 {
-  "version": "2026.12.1",
-  "source": "MARPOL Annex VI (MEPC.364(79)) & FuelEU Maritime (EU) 2023/1805 Annex II",
-  "fuels": {
-    "HFO": {
-      "name": "HFO (ISO 8217 RMG/RME)",
+  "version": "2026.12.3",
+  "source": "FuelEU Maritime (EU) 2023/1805 Annex I–II, MARPOL Annex VI, ISO 8217:2024",
+  "fueleuBaseline": 91.16,
+  "fueleuTargets": {
+    "2025": 89.34,
+    "2030": 85.69,
+    "2035": 77.94,
+    "2040": 62.9,
+    "2045": 34.64,
+    "2050": 18.23
+  },
+  "fueleuFuels": [
+    {
+      "id": "vlsfo",
+      "name": "VLSFO (HFO)",
       "cf": 3.114,
-      "lcv": 40.5,
+      "lcv": 40500,
       "wtt": 13.5,
-      "ttw": 78.2,
-      "sulfurLimit": 0.5
+      "ttw": 78.1,
+      "wtw": 91.6
     },
-    "VLSFO": {
-      "name": "VLSFO (≤0.50% S)",
-      "cf": 3.151,
-      "lcv": 41.0,
-      "wtt": 13.2,
-      "ttw": 77.6,
-      "sulfurLimit": 0.5
-    },
-    "MGO": {
-      "name": "MGO / MDO (DMA)",
+    {
+      "id": "mgo",
+      "name": "MDO / MGO",
       "cf": 3.206,
-      "lcv": 42.7,
+      "lcv": 42700,
       "wtt": 14.4,
-      "ttw": 76.2,
-      "sulfurLimit": 0.1
+      "ttw": 76.4,
+      "wtw": 90.8
     },
-    "LNG": {
-      "name": "LNG (Otto MS)",
+    {
+      "id": "lng",
+      "name": "LNG (Otto)",
       "cf": 2.75,
-      "lcv": 49.1,
+      "lcv": 49100,
       "wtt": 18.5,
-      "ttw": 57.5,
-      "sulfurLimit": 0.0
+      "ttw": 57.0,
+      "wtw": 75.5
     },
-    "METHANOL_BIO": {
-      "name": "Bio-Methanol",
+    {
+      "id": "biolng",
+      "name": "Bio-LNG",
+      "cf": 2.75,
+      "lcv": 49100,
+      "wtt": 18.2,
+      "ttw": 0.0,
+      "wtw": 18.2
+    },
+    {
+      "id": "emeth",
+      "name": "e-Methanol",
       "cf": 1.375,
-      "lcv": 19.9,
-      "wtt": 10.4,
+      "lcv": 19900,
+      "wtt": 12.0,
       "ttw": 0.0,
-      "sulfurLimit": 0.0
+      "wtw": 12.0
     },
-    "HVO": {
-      "name": "HVO (Hydrotreated Veg Oil)",
+    {
+      "id": "b100",
+      "name": "B100 FAME",
       "cf": 3.115,
-      "lcv": 44.0,
-      "wtt": 14.9,
+      "lcv": 37200,
+      "wtt": 16.5,
       "ttw": 0.0,
-      "sulfurLimit": 0.0
+      "wtw": 16.5
+    },
+    {
+      "id": "nh3",
+      "name": "Green NH₃",
+      "cf": 0.0,
+      "lcv": 18600,
+      "wtt": 8.5,
+      "ttw": 0.0,
+      "wtw": 8.5
     }
-  },
-  "fueleu": {
-    "baseline2020": 91.16,
-    "targets": {
-      "2025": 0.02,
-      "2030": 0.06,
-      "2035": 0.145,
-      "2040": 0.31,
-      "2045": 0.62,
-      "2050": 0.8
+  ],
+  "noxLimits": {
+    "tier1": {
+      "low": 17.0,
+      "mid": {
+        "a": 45.0,
+        "exp": -0.2
+      },
+      "high": 9.8
     },
-    "penaltyEurPerGj": 58.5
-  },
-  "euEts": {
-    "phaseIn": {
-      "2024": 0.4,
-      "2025": 0.7,
-      "2026": 1.0
+    "tier2": {
+      "low": 14.4,
+      "mid": {
+        "a": 44.0,
+        "exp": -0.23
+      },
+      "high": 7.7
     },
-    "defaultEuaPriceEur": 72
+    "tier3": {
+      "low": 3.4,
+      "mid": {
+        "a": 9.0,
+        "exp": -0.2
+      },
+      "high": 2.0
+    }
   }
 }

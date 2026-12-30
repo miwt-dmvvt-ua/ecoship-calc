@@ -1,58 +1,135 @@
 [
   {
     "id": "MARPOL-VI",
-    "title": "MARPOL Annex VI",
-    "scope": "IMO",
-    "metric": "EEDI, EEXI, CII, SEEMP, DCS, SOx, NOx",
-    "status": "Чинний (обов'язковий)"
+    "name": "MARPOL Annex VI",
+    "desc": "EEDI, EEXI, CII, SEEMP, DCS, сірка (Reg. 14), NOx (Reg. 13)",
+    "level": "IMO",
+    "status": "Обов'язковий орієнтир"
+  },
+  {
+    "id": "IMO-LCA",
+    "name": "IMO LCA Guidelines",
+    "desc": "Оцінка інтенсивності викидів палива Well-to-Wake (WtT + TtW)",
+    "level": "IMO",
+    "status": "Методична основа"
   },
   {
     "id": "IMO-NZF",
-    "title": "IMO Net-Zero Framework",
-    "scope": "IMO",
-    "metric": "GHG Fuel Intensity, Pricing",
-    "status": "Проєкт (орієнтовно 2027)"
+    "name": "IMO Net-Zero Framework",
+    "desc": "GHG Fuel Intensity (GFI) та механізм ціноутворення на викиди",
+    "level": "IMO",
+    "status": "Не прийнятий остаточно (~2027)"
+  },
+  {
+    "id": "IMO-2023",
+    "name": "2023 IMO GHG Strategy",
+    "desc": "Цілі декарбонізації судноплавства до 2030, 2040 і 2050 років",
+    "level": "IMO",
+    "status": "Стратегічний орієнтир"
   },
   {
     "id": "ISO-8217",
-    "title": "ISO 8217:2024",
-    "scope": "IMO",
-    "metric": "Специфікації морських палив",
+    "name": "ISO 8217:2024",
+    "desc": "Специфікація та контроль якості дистилятних і залишкових палив",
+    "level": "IMO",
+    "status": "Потребує впровадження"
+  },
+  {
+    "id": "IGF-CODE",
+    "name": "IGF Code",
+    "desc": "Вимоги до суден на газовому та низькотемпературному паливі",
+    "level": "IMO",
+    "status": "Обов'язковий для газ/метанол"
+  },
+  {
+    "id": "NOX-2008",
+    "name": "NOx Technical Code 2008",
+    "desc": "Методики випробувань та сертифікації двигунів Tier I–III",
+    "level": "IMO",
     "status": "Чинний"
   },
   {
     "id": "EU-MRV",
-    "title": "Регламент (ЄС) 2015/757 (MRV)",
-    "scope": "EU",
-    "metric": "CO₂/nm, CO₂/t·nm, Fuel/nm, Fuel/t·nm",
+    "name": "EU MRV (ЄС) 2015/757",
+    "desc": "4 обов'язкові показники: Fuel/nm, Fuel/t·nm, CO₂/nm, CO₂/t·nm",
+    "level": "EU",
     "status": "Потребує транспозиції"
   },
   {
     "id": "FUELEU",
-    "title": "FuelEU Maritime (ЄС) 2023/1805",
-    "scope": "EU",
-    "metric": "гCO₂-екв/МДж (WtW)",
-    "status": "Чинний з 2025 (100% у 2026)"
+    "name": "FuelEU Maritime (ЄС) 2023/1805",
+    "desc": "Ліміт WtW г CO₂-екв/МДж (Додаток I–II), OPS, штрафи",
+    "level": "EU",
+    "status": "Потребує транспозиції"
   },
   {
     "id": "EU-ETS",
-    "title": "EU ETS (Директива 2003/87/ЄС)",
-    "scope": "EU",
-    "metric": "Торгівля квотами (CO₂, CH₄, N₂O)",
-    "status": "100% з 2026 року"
+    "name": "EU ETS (2003/87/ЄС)",
+    "desc": "Торгівля квотами EUA (CO₂, з 2026 — CH₄ та N₂O, 100%)",
+    "level": "EU",
+    "status": "Враховувати для суден у ЄС"
+  },
+  {
+    "id": "RED-III",
+    "name": "RED III (ЄС) 2023/2413",
+    "desc": "Критерії сталості для біопалив і RFNBO",
+    "level": "EU",
+    "status": "Враховувати для біопалив"
+  },
+  {
+    "id": "AFIR",
+    "name": "AFIR (ЄС) 2023/1804",
+    "desc": "Інфраструктура альтернативних палив у портах та на ВВШ",
+    "level": "EU",
+    "status": "Потребує планування"
+  },
+  {
+    "id": "SULFUR-DIR",
+    "name": "Директива (ЄС) 2016/802",
+    "desc": "Сірка ≤0.10% у SECA/портах ЄС та ≤0.50% за їх межами",
+    "level": "EU",
+    "status": "Потребує гармонізації"
+  },
+  {
+    "id": "STAGE-V",
+    "name": "Stage V (ЄС) 2016/1628",
+    "desc": "Граничні норми викидів NOx, CO, HC, PM для річкових суден",
+    "level": "EU",
+    "status": "Для внутрішніх суден"
   },
   {
     "id": "ES-TRIN",
-    "title": "ES-TRIN / CESNI & Stage V",
-    "scope": "EU",
-    "metric": "Двигуни та екологія IWT суден",
+    "name": "ES-TRIN / CESNI",
+    "desc": "Технічні та екологічні вимоги до суден внутрішнього плавання",
+    "level": "EU",
     "status": "Потребує адаптації"
   },
   {
-    "id": "UA-IWT",
-    "title": "Закон України № 1054-IX",
-    "scope": "UA",
-    "metric": "Рамковий закон ВВТ",
-    "status": "Чинний"
+    "id": "IWT-INDEX",
+    "name": "IWT Energy Index",
+    "desc": "Енергетичний індекс у г CO₂/т·км («EEDI inland»)",
+    "level": "EU",
+    "status": "Методична основа"
+  },
+  {
+    "id": "NAIADES-III",
+    "name": "NAIADES III Action Plan",
+    "desc": "Програма ЄС з оновлення річкового флоту та декарбонізації",
+    "level": "EU",
+    "status": "Програмний документ"
+  },
+  {
+    "id": "UA-1054",
+    "name": "Закон України № 1054-IX",
+    "desc": "Рамковий закон «Про внутрішній водний транспорт»",
+    "level": "UA",
+    "status": "Чинний (потребує індексів)"
+  },
+  {
+    "id": "UA-NTS",
+    "name": "Національна транспортна стратегія 2030",
+    "desc": "Розвиток ВВШ, оновлення флоту, скорочення викидів ПГ",
+    "level": "UA",
+    "status": "Чинний стратегічний"
   }
 ]
