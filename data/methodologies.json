@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.30-v5",
+  "version": "2026.12.30-v6",
   "modules": [
     {
       "id": "eedi",
@@ -270,7 +270,7 @@
     {
       "id": "iwt",
       "title": "IWT — Енергоефективність суден внутрішнього плавання",
-      "scope": "Річкові судна та судна змішаного плавання (контекст Закону України № 1054-IX, ES-TRIN, Stage V).",
+      "scope": "Річкові судна та судна змішаного плавання: індикативний розрахунок питомої вуглецеємності IWT EEI (Закон України № 1054-IX, Stage V / EU 2016/1628). Увага: цей модуль НЕ замінює технічну перевірку відповідності стандартам CESNI (чинний ES-TRIN 2025/1; ухвалені з 01.01.2028 ES-TRIN 2027/1 та ES-RIS 2027/1; ES-QIN).",
       "units": "г CO₂ / (т · км)",
       "formulaHtml": "<strong>IWT EEI</strong> = <div class=\"fraction\"><span class=\"num\">FC · C<sub>F</sub> · 10<sup>6</sup></span><span class=\"den\">W<sub>cargo</sub> · D<sub>km</sub></span></div>",
       "steps": [
@@ -279,7 +279,9 @@
         "Перевірити екологічний клас двигуна (Stage V / CCNR II / несертифікований)."
       ],
       "pitfalls": [
-        "<strong>Течія Дунаю/Дніпра:</strong> при русі проти течії витрата палива суттєво зростає, тому для коректного порівняння беруть усереднені рейсові дані туди/назад."
+        "<strong>Течія Дунаю/Дніпра:</strong> при русі проти течії витрата палива суттєво зростає, тому для коректного порівняння беруть усереднені рейсові дані туди/назад.",
+        "<strong>Індикативний скринінг ≠ сертифікація CESNI:</strong> формула IWT EEI оцінює лише CO₂ на т·км і не перевіряє конструкцію судна, електрорушійні установки, системи TGAIN/моніторингу уважності чи зберігання палив з низькою температурою спалаху (водень) за ES-TRIN.",
+        "<strong>Горизонт оновлень CESNI:</strong> базова чинна редакція у праві ЄС — ES-TRIN 2025/1 (з 01.01.2026). Редакції ES-TRIN 2027/1 та ES-RIS 2027/1 ухвалено 15.10.2026 із запропонованою датою застосування 01.01.2028."
       ],
       "workedExample": "FC = 18 т дизелю (C<sub>F</sub> = 3,206), W<sub>cargo</sub> = 3 000 т, D<sub>km</sub> = 850 км ⇒ IWT EEI = (18 · 3,206 · 10<sup>6</sup>) / (3 000 · 850) ≈ 22,6 г CO₂/т·км (Green Class).",
       "tables": {
@@ -309,13 +311,24 @@
       "links": [
         {
           "label": "CESNI — ES-TRIN Technical Standards",
-          "url": "https://www.cesni.eu/"
+          "url": "https://www.cesni.eu/en/documents/es-trin/"
+        },
+        {
+          "label": "CESNI — ES-RIS River Information Services",
+          "url": "https://www.cesni.eu/en/documents/es-ris/"
+        },
+        {
+          "label": "CESNI — ES-QIN Qualifications",
+          "url": "https://www.cesni.eu/en/documents/es-qin/"
         }
       ],
       "references": [
         "Закон України № 1054-IX",
-        "Регламент (ЄС) 2016/1628",
-        "ES-TRIN"
+        "Регламент (ЄС) 2016/1628 (Stage V)",
+        "CESNI ES-TRIN 2025/1 (Директива (ЄС) 2016/1629)",
+        "CESNI ES-TRIN 2027/1 (CESNI 2026-II-1, з 01.01.2028)",
+        "CESNI ES-RIS 2027/1 (CESNI 2026-II-2, з 01.01.2028)",
+        "CESNI ES-QIN"
       ]
     },
     {

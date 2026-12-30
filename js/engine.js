@@ -170,9 +170,13 @@ export function calcMRVCore({ fc, dist, cargo, cf, voy, phase, price, scopeFacto
   return { co2, co2eq, fPerD, fPerW, cPerD, cPerW, allowances, cost, phase: ph, scopeFactor: sf };
 }
 
+/**
+ * Indicative IWT carbon intensity screening (g CO2 / t-km).
+ * NOTE: Does NOT verify technical compliance with CESNI ES-TRIN 2025/1 / 2027/1, ES-RIS 2027/1 or ES-QIN.
+ */
 export function calcIWTCore({ fc, cargo, dist }) {
   const eei = (fc * 3.206 * 1e6) / (Math.max(1, cargo) * Math.max(1, dist));
-  return { eei, green: eei <= 25 };
+  return { eei, green: eei <= 25, scope: 'indicative-carbon-intensity-only', cesniComplianceVerified: false };
 }
 
 export function calcSulfurCore({ fc, pct, limit }) {
