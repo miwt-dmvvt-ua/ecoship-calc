@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoShip Calc — Калькулятор екологоенергоефективності суден</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>EcoShip Calc — IMO / EU / UA</h1>
+      <p>Модульний калькулятор екологоенергоефективності суден (EEDI, EEXI, CII, FuelEU, MRV, EU ETS)</p>
+    </div>
+    <span class="badge">Конфіг v2026.12.1 · GitHub Pages Ready</span>
+  </header>
+
+  <main class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" data-tab="calc">Калькулятор та KPI</button>
+      <button class="tab-btn" data-tab="regs">Реєстр нормативів</button>
+      <button class="tab-btn" onclick="window.print()">Друк / PDF</button>
+    </nav>
+
+    <section id="calc" class="panel active">
+      <div class="grid" style="margin-bottom:1rem;">
+        <div class="card"><div class="kpi-sub">CII (Рейтинг)</div><div class="kpi" id="kpiCii">—</div><div class="kpi-sub" id="kpiCiiSub"></div></div>
+        <div class="card"><div class="kpi-sub">Викиди CO₂ (Tank-to-Wake)</div><div class="kpi" id="kpiCo2">—</div><div class="kpi-sub">За даними рейсу / року</div></div>
+        <div class="card"><div class="kpi-sub">EU ETS (Оцінка квот)</div><div class="kpi" id="kpiEts">—</div><div class="kpi-sub">100% з 2026 року</div></div>
+        <div class="card"><div class="kpi-sub">FuelEU Intensity (WtW)</div><div class="kpi" id="kpiFuelEu">—</div><div class="kpi-sub" id="kpiFuelEuSub"></div></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Вхідні параметри судна та палива</h2>
+          <label>Тип судна (CII)</label>
+          <select id="shipType"></select>
+          <label>Тип палива (MARPOL / FuelEU)</label>
+          <select id="fuelType"></select>
+          <label>Дедвейт (DWT, т)</label>
+          <input type="number" id="dwt" value="45000" min="1" />
+          <label>Пройдена відстань (морські милі)</label>
+          <input type="number" id="distance" value="60000" min="1" />
+          <label>Витрата палива (т)</label>
+          <input type="number" id="fuelTons" value="4200" min="0" />
+          <label>Звітний рік</label>
+          <input type="number" id="year" value="2026" min="2023" max="2035" />
+          <label>Ціна квоти EU ETS (€/т CO₂)</label>
+          <input type="number" id="euaPrice" value="72" min="0" />
+        </div>
+
+        <div class="card">
+          <h2>Прогноз CII (2023–2028)</h2>
+          <div class="formula">CII = (Fuel × C_F × 10⁶) / (DWT × Distance)</div>
+          <canvas id="ciiChart" height="190"></canvas>
+          <h2 style="margin-top:1rem;">Показники EU MRV (2015/757)</h2>
+          <ul id="mrvOut" style="padding-left:1.2rem;font-size:0.9rem;"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="regs" class="panel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <h2>Чинні методики та нормативи</h2>
+          <select id="regFilter" style="width:auto;">
+            <option value="ALL">Усі рівні</option>
+            <option value="IMO">IMO (Глобальний)</option>
+            <option value="EU">EU (Європейський)</option>
+            <option value="UA">UA (Національний)</option>
+          </select>
+        </div>
+        <table>
+          <thead><tr><th>Документ / Інструмент</th><th>Рівень</th><th>Показник</th><th>Статус</th></tr></thead>
+          <tbody id="regBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

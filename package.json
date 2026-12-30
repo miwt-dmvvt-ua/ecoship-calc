@@ -1,0 +1,9 @@
+{
+  "name": "ecoship-calc",
+  "version": "1.0.0",
+  "description": "Калькулятор екологоенергоефективності суден (IMO, EU, UA) з версіонованими конфігами JSON",
+  "scripts": {
+    "validate": "python3 -c \"import glob, json; [json.load(open(f, encoding='utf-8')) for f in glob.glob('data/*.json')]; print('JSON OK')\""
+  },
+  "license": "MIT"
+}
