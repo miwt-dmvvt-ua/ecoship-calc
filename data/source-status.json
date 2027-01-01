@@ -4,35 +4,36 @@
       "name": "Наказ № 316 про портові збори",
       "url": "https://zakon.rada.gov.ua/laws/show/z0930-13",
       "ok": true,
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "name": "Райони ECA (ABS)",
       "url": "https://ww2.eagle.org/en/rules-and-resources/regulatory-updates/emission-control-areas.html",
       "ok": true,
-      "checked": "2026-12-31",
-      "hash": "1b9cec6f842929ac9502b10118eeea71a5274f6477a64ec1d81c8344476db76c"
+      "checked": "2027-01-01",
+      "hash": "f4d9514f1631f045ce0f8e6fca500b56245ca83284a3abc99cb7008ee07d7a5f",
+      "changed": "2027-01-01"
     },
     {
       "name": "Норвезьке море та Атлантика (DNV)",
       "url": "https://www.dnv.com/news/2026/north-east-atlantic-joins-the-expanding-network-of-ecas/",
       "ok": true,
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "hash": "47a82265bcef908e8b6d6314973623a15787b95c556546a21cc1d3ac1fd1c996"
     },
     {
       "name": "CESNI — ES-TRIN 2025/1 та ES-TRIN 2027/1 (резолюція 2026-II-1)",
       "url": "https://www.cesni.eu/",
       "ok": true,
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "hash": "0fd9ab0400a75907f7f9e11c8f5ee095693bfacf20e0b54abf47ff18ed428929"
     },
     {
       "name": "CESNI — ES-RIS 2027/1 (резолюція 2026-II-2) та ES-QIN",
       "url": "https://www.cesni.eu/",
       "ok": true,
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "hash": "0fd9ab0400a75907f7f9e11c8f5ee095693bfacf20e0b54abf47ff18ed428929"
     }
   ]
